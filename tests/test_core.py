@@ -51,3 +51,5 @@ def test_first_test_analysis():
     import sys; sys.path[:0]=['test_plan','sim']; import lc_test as T
     r=T.fit(json.load(open('test_plan/lc_example.json'))); assert abs(r['torque_factor']-.8)<.02 and abs(r['screw_friction']-.15)<.01 and abs(r['kv_check']-2900)<20 and abs(r['winding_rise_C']-32.6)<2
     for mu in(.1,.2): assert abs(T.mu_from(T.lift_T(mu,50.),50.)-mu)<.003
+def test_budget():
+    b=json.load(open('results/lc_budget_R14.json')); assert b['strong_gearbox']['P30']>=.95 and b['close_s']<.64 and b['gearbox_59mNm']['p50']<11

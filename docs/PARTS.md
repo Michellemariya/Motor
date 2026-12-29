@@ -16,3 +16,29 @@ These are listing prices seen in search results on 2026-12-29, **not quotes**. T
 
 ## Custom parts, no price yet
 Frame tube with front bush, coupler, push tube, motor-to-gearbox adapter, and rework of the nut to fit. No maker has been asked. Drawings are not ready.
+
+# Budget version, target 7,000 INR per actuator
+Prices from search results on 2026-12-29 at 93.6 INR per dollar. **Not quotes, pages not opened.** Import shipping and duty are extra.
+
+| Part | INR | Link | Check |
+|---|---|---|---|
+| GEPRC SpeedX2 1404 motor, 3000 KV | 1,502 with GST | [ElectroPi](https://www.electropi.in/geprc-speedx2-1404-3000kv-motor) | winding resistance: near 0.31 ohm assumed, not confirmed |
+| 22:1 gearmotor, 16PG-050SH-22 | 1,441 (import) | [RobotShop](https://www.robotshop.com/products/e-s-motor-16mm-planetary-motor-12v-533-rpm) | no Indian seller found |
+| T5 screw, 2 mm lead, 150 mm. Cuts into 4 | 458 (import) | [StepperOnline](https://www.omc-stepperonline.com/tr5x2-150.html) | |
+| Brass nut, T5, 2 mm lead | about 200 (EUR 1.90, import) | [Grobotronics](https://grobotronics.com/nut-for-lead-screw-t5-brass.html?sl=en) | fits the screw above |
+| Controller, MKS ESP32 FOC V2.0. One board runs two motors | 1,977 (half of 3,953 with GST) | [Robosap](https://robosap.in/product/mks-esp32-foc-v2-0-dual-current-loop-board-for-simplefoc/) | 6 A per motor |
+| MT6701 sensor with magnet | 299 | [iFuture](https://ifuturetech.org/product/mt6701-high-speed-and-high-precision-magnetic-encoder-module/) | board size, GST |
+| F3-8M bearing | 145 (import) | [Lily Bearing](https://www.lily-bearing.com/products/f3-8m/) | |
+| **Total** | **about 6,020** | | about 8,000 for a single unit, because the controller board is bought whole |
+
+Six units: about 34,300 INR (5,700 each). Custom parts are still not priced; 3D printing the frame is the cheap route and has not been checked for strength.
+
+**What makes the 6 A controller enough:** a longer crank at the knuckle, 14 mm instead of 12.5 mm (simulated, `sim/lc_budget.py`).
+
+| Crank | 30 N reached in | Typical peak | Close | Body length |
+|---|---|---|---|---|
+| 12.5 mm | 85 % of builds | 37 N | 0.57 s | 68.7 mm |
+| **14 mm** | **96 %** | **41 N** | **0.63 s** | **70.7 mm** |
+| 15 mm | 99 % | 44 N | 0.67 s | 72.0 mm |
+
+The 14 mm version narrowly misses two limits set beforehand: 0.6 s and 70 mm. All rows assume the gearbox survives. If it stops at its listed 59 mNm, the tip force is about 10 N. The drawings still show the 12.5 mm version.

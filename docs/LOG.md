@@ -46,3 +46,4 @@
 | Gearbox strength marked as a pass | Listing for the actual 22:1 part: 59 mNm stall, 201 mNm needed | L5 reopened, strength test added |
 | Motor shaft drawn at the wrong end | Checking how to join real parts | L1 reopened, joining test added |
 | Cost per actuator quoted at $65 to $85 | Rechecking every link for a parts list | Now $99 of bought parts, custom parts unpriced |
+| 6 A controller failed the force limit | Budget request | 14 mm crank: 96 % of builds reach 30 N, but 0.63 s and 70.7 mm miss two limits slightly |
