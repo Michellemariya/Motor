@@ -1,0 +1,22 @@
+{
+ "Q": 12,
+ "p": 5,
+ "x": [
+  4.45,
+  1.8,
+  1.03,
+  0.51
+ ],
+ "stack_mm": 14.5,
+ "turns": 8,
+ "screw_pitch_mm": 1.053,
+ "screw_lead_mm": 0.702,
+ "gear": {
+  "module": 0.2,
+  "sun": 33,
+  "planet": 18,
+  "ring": 69,
+  "ratio": 3.090909090909091
+ },
+ "copper_side_mm2": null
+}

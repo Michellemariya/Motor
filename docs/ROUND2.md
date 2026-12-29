@@ -12,6 +12,8 @@ Limits were committed beforehand in [PREREGISTERED.md](PREREGISTERED.md). Simula
 | C3. Cable past the knuckle | 61.0 N held with 5 % cable loss; 63.4 N in the worst case after 1.8 % slip loss | Pass |
 | Final. 60 N in at least 90 % of builds | P16: 85 % | **Fail: 60 N claim withdrawn. P16 is a 57 N design** (10th percentile) |
 
+> The geared option has since had its own full simulation: see [G16.md](G16.md), which replaces the geared figures below. P16 latch runs were repeated with an improved controller; verdicts did not change (v1 latch loses 11.8 %, v2 under 0.1 %, cable worst case holds 64.4 N).
+
 ## All technologies in the same space
 16 mm x 40.55 mm, 357 N at the rod, 12.5 mm in 0.20 s. Heat is copper loss at nominal values.
 

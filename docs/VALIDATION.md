@@ -17,6 +17,3 @@ Simulation checks only. No hardware has been tested.
 **About V4:** the Faulhaber's internal dimensions are not published, so they were sampled over plausible ranges. The model's median is 14.5 % above the datasheet. Every torque claim is therefore multiplied by 0.873.
 
 **About V6:** the latch is modelled as a perfect clamp. Whether it slips is checked separately in `sim/limits.py`.
-
-![dynamics](../results/fig/dynamics.png)
-![field](../results/fig/field.png)

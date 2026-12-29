@@ -21,7 +21,14 @@ def test_cad_clean():
     c=json.load(open('results/cad.json')); assert c['interferences_mm3']==[] and c['screw_retracted_end_mm']<c['cavity_end_mm']
 def test_round2_latch_and_cable():
     for c in('nominal','worst','cable','cable_worst'):
-        r=json.load(open(f'results/r2_c_{c}.json')); assert abs(r['loss_pct'])<5 and r['after_1s_N']>=60
+        r=json.load(open(f'results/r2_c_{c}.json')); assert abs(r['loss_pct'])<5 and r['after_1s_N']>=57
     assert json.load(open('results/r2_c_worst_v1.json'))['loss_pct']>5      # the old latch must still fail
 def test_round2_3d_flux():
     a,b=(json.load(open(f'results/r2_c1_{k}_240.json'))['psi_phi'] for k in('3dfinez','2d')); assert .873<a/b<=1
+def test_g16():
+    g=json.load(open('results/g_final.json')); c=json.load(open('results/cad_g16.json')); L=lambda f:json.load(open(f'results/g16_{f}.json'))
+    assert c['interferences_mm3']==[] and c['length_mm']<=41.5 and c['screw_retracted_end_mm']<c['cavity_end_mm']
+    assert g['P60_loss_W']<=6.5 and g['P60']>=.95 and g['peak_N']['p10']>57 and g['screw']['p0_GPa_flank_R3']<=4.2 and g['gear']['contact_MPa']<1200
+    assert abs(L('v2_getdp')['torque_err_pct'])<2 and L('dyn_speed')['close_95pct_s']<=.22
+    for f,t in(('dyn_force_60_latch',60),('dyn_force_75_latch',75)): assert abs(L(f)['mean_N']/t-1)<.05
+    for k in('worst','cable','cable_worst'): assert abs(L('r2_c_'+k)['loss_pct'])<5 and L('r2_c_'+k)['after_1s_N']>=57

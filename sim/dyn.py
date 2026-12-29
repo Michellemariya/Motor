@@ -1,8 +1,11 @@
 """Closed-loop finger simulation: MuJoCo rigid-body finger + per-actuator electrical (dq), screw friction, latch and thermal models.
 Control runs on the motor side only (encoder + screw load cell): 20 kHz FOC current loop -> 2 kHz force/position loop."""
 import json,sys,numpy as np,mujoco; from mech import *
+import os
+TAG='g16_' if os.environ.get('DESIGN')=='g16' else ''
+GEAR=dict(file='results/g16_design_torque.json',ratio=102/33,lead=.702e-3,eta=float(os.environ.get('GEAR_ETA','.90'))) if TAG else None      # None = P16
 def params():
-    d=json.load(open('results/design_torque.json')); N=12; c=d['curve']
+    d=json.load(open(GEAR['file'] if GEAR else 'results/design_torque.json')); N=12; c=d['curve']
     return dict(psi=d['psi_mWb']*1e-3,R20=d['Rph20'],J=d['J_rotor_kgm2'],p=5,L=None,I=np.r_[0,[x['I_pk_A'] for x in c]],T=np.r_[0,[x['T_mNm'] for x in c]]*1e-3)
 XML='''<mujoco><compiler angle="radian"/><option timestep="5e-5" gravity="0 0 -9.81" integrator="implicitfast"/>
 <default><geom friction="0.8" solref="0.003 1" condim="3"/></default><worldbody>
@@ -15,7 +18,8 @@ class Act:
     """motor+screw+latch; screw position x tied to the joint by a stiff series element (load cell + linkage)"""
     def __init__(s,j,P,k=1.0e6,mu=None,Rth=(2.1,24.),Cth=(3.2,28.),Vbus=24.,Ta=25.,latch=True,seed=0,Tlat=None,route=None):
         s.Tlat,s.route,s.slip,s.tlat=Tlat,route,0.,None
-        s.j,s.P,s.k,s.lat_en,s.Vb,s.Ta=j,P,k,latch,Vbus,Ta; s.mu=S['mu'] if mu is None else mu; s.r=S['lead']/(2*np.pi)
+        s.j,s.P,s.k,s.lat_en,s.Vb,s.Ta=j,P,k,latch,Vbus,Ta; s.mu=S['mu'] if mu is None else mu; s.ls=GEAR['lead'] if GEAR else S['lead']; s.r=s.ls/(2*np.pi)/(GEAR['ratio'] if GEAR else 1); s.gl=1/GEAR['eta']-1 if GEAR else 0.; s.drag=.6e-3 if GEAR else .4e-3
+        tt=s.ls/np.pi/S['ds']; rr=s.mu/np.sin(S['beta']); s.ef=1/(1+rr/tt+s.gl) if GEAR else eta(mu)
         s.Rth,s.Cth=Rth,Cth; s.w=0.; s.Tw=s.Th=Ta; s.iq=0.; s.E=0.; s.latched=False; s.int=0.; s.rng=np.random.default_rng(seed); s.x=0.; s.Pin=0.
     def xj(s,q): return ARM[s.j]*(np.sin(q-ARM0[s.j])+np.sin(ARM0[s.j]))
     def init(s,q): s.x=s.xj(q)
@@ -25,7 +29,7 @@ class Act:
         we=s.w*s.P['p']; Rh=s.P['R20']*(1+.00393*(s.Tw-20)); iref=np.clip(iref,-cap,cap)
         vmax=s.Vb/np.sqrt(3)*.95; emf=we*s.P['psi']; iref=np.clip(iref,(-vmax-emf)/Rh,(vmax-emf)/Rh)
         s.iq+=(iref-s.iq)*min(1,dt*2*np.pi*1500)                                          # current loop, 1.5 kHz bandwidth
-        Tl=F*s.r; rho=s.mu/np.sin(S['beta']); t=S['lead']/np.pi/S['ds']; Tf=abs(Tl)*(rho/t)+.4e-3   # load friction + 0.4 mNm drag
+        Tl=F*s.r; rho=s.mu/np.sin(S['beta']); t=s.ls/np.pi/S['ds']; Tf=abs(Tl)*(rho/t+s.gl)+s.drag   # load friction + 0.4 mNm drag
         if s.latched and s.Tlat is None: s.w=0.
         else:
             if s.latched:                                         # finite friction clamp: 2 ms coil/armature delay, then 1 ms rise
@@ -59,7 +63,7 @@ class Finger:
         q=s.d.qpos; J,phi=jac(q[0],q[1]); F=np.linalg.solve(J.T,s.F*np.array([arm('mcp',q[0]),arm('pip',q[1])])); return F@np.array([-np.sin(phi),np.cos(phi)])
 KT=lambda P:np.interp(4,P['I'],P['T'])/4
 def pos_ctl(a,xr,vr,ar=0,kw=2*np.pi*35):
-    x=a.x; w=a.w; wr=vr/a.r+kw*(xr-x)/a.r; J=a.P['J']; return (J*(2*kw*(wr-w))+J*ar/a.r+np.sign(vr)*.4e-3)/KT(a.P)
+    x=a.x; w=a.w; wr=vr/a.r+kw*(xr-x)/a.r; J=a.P['J']; return (J*(2*kw*(wr-w))+J*ar/a.r+np.sign(vr)*a.drag)/KT(a.P)
 def exp_speed():
     f=Finger(scene()); f.init((0,0)); q1=(np.radians(85),np.radians(95)); log=[]; T=.20
     for i in range(int(.35/f.dt)):
@@ -75,11 +79,11 @@ def exp_force(Fd,hold,mode,Ta=25.,noise=1.,**k):
     n=int(hold/f.dt); P=f.a[0].P; c=np.interp
     for i in range(n):
         if i%10==0:
-            r=ff(1.,f)/np.array([1,f.a[1].route[1] if f.a[1].route else 1])*(2. if f.t<.06 else 2+(Fd-2)*min(1,(f.t-.06)/.12)); e=r-(f.F+rng.normal(0,noise,2)); dt=10*f.dt; I=np.clip(I+e*dt*20,-150,150)
-            et=eta(f.a[0].mu); Tm=np.maximum(r+.6*e+I,0)*f.a[0].r/eta(); w=np.array([a.w for a in f.a]); wr=(r-rp)/dt/np.array([a.k*a.r for a in f.a]) if rp is not None else 0; rp=r; Tm=Tm-6.0e-5*(w-wr)   # v3: damping about the ramp speed; v2 oscillated with a compliant cable
+            r=ff(1.,f)/np.array([1,f.a[1].route[1] if f.a[1].route else 1])*(2. if f.t<.06 else 2+(Fd-2)*min(1,(f.t-.06)/.12)); e=r-(f.F+rng.normal(0,noise,2)); dt=10*f.dt; I=np.clip(I+e*dt*20*(f.t>.18),-150,150)
+            et=eta(f.a[0].mu); Tm=np.maximum(r+.6*e+I,0)*f.a[0].r/(f.a[0].ef if GEAR else eta()); w=np.array([a.w for a in f.a]); wr=(r-rp)/dt/np.array([a.k*a.r for a in f.a]) if rp is not None else 0; rp=r; Tm=Tm-np.array([2*np.sqrt(1.6e6*a.P['J'])*a.r for a in f.a])*(w-wr)   # v3: damping about the ramp speed; v2 oscillated with a compliant cable
             ir=np.sign(Tm)*c(np.abs(Tm),P['T'],P['I'])
             # v2: hybrid control. v1 force-controlled both joints; posture was unstable and the finger slipped off at ~58 N
-            a=f.a[0]; km=2*np.pi*25; ip=ip+(xm-a.x)*dt*km*.3; T0=(a.P['J']*2*km*(km*(xm+ip-a.x)/a.r-a.w))+f.F[0]*a.r/(eta() if f.F[0]*(xm-a.x)>0 else 1)
+            a=f.a[0]; km=2*np.pi*25; ip=ip+(xm-a.x)*dt*km*.3; T0=(a.P['J']*2*km*(km*(xm+ip-a.x)/a.r-a.w))+f.F[0]*a.r/((a.ef if GEAR else eta()) if f.F[0]*(xm-a.x)>0 else 1)
             ir[0]=np.sign(T0)*c(abs(T0),P['T'],P['I'])
             if mode=='latch' and f.t>.40:
                 if lt is None: lt=f.t; [setattr(a,'latched',True) for a in f.a]; [setattr(a,'E',a.E+.1) for a in f.a]   # 0.1 J pulse each
@@ -95,4 +99,4 @@ if __name__=='__main__':
     else:
         Fd,mode=float(sys.argv[2]),sys.argv[3]; L=exp_force(Fd,1.2,mode); q=L[:,0]>.9; i=np.argmax(L[:,1]>.9*Fd)
         r=dict(target_N=Fd,mode=mode,mean_N=float(L[q,1].mean()),std_N=float(L[q,1].std()),peak_N=float(L[:,1].max()),t90_s=float(L[i,0]),tangential_N=float(L[q,10].mean()),static_check_N=float(L[q,11].mean()),screw_N=L[q,2:4].mean(0).tolist(),hold_power_W=float(L[q,8].mean()),i_A=L[q,4:6].mean(0).tolist())
-    n='_'.join(sys.argv[1:]); np.savetxt(f'results/dyn_{n}.csv',L,delimiter=',',fmt='%.5g'); json.dump(r,open(f'results/dyn_{n}.json','w'),indent=1); print(n,json.dumps(r))
+    n='_'.join(sys.argv[1:]); np.savetxt(f'results/{TAG}dyn_{n}.csv',L,delimiter=',',fmt='%.5g'); json.dump(r,open(f'results/{TAG}dyn_{n}.json','w'),indent=1); print(n,json.dumps(r))

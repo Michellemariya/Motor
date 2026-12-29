@@ -26,3 +26,11 @@
 | Force controller drifted off target with a stretchy cable | Tip force collapsed before latching | Slower integral, damping about the ramp speed. The test had also wrongly applied cable stretch to the MCP joint. |
 | Grip jumped 13 % at latch handover | Trace of motor current | Ramp-down started at 3x current (coding bug) |
 | Hydraulic option looked too good | 19 mm motor in no space | Metres/millimetres mix-up; 6 W became 23 W |
+
+## G16
+| What went wrong | How it showed | Fix |
+|---|---|---|
+| Screw would stick out 16 mm at the back | Layout check | Nut and gear moved to the front |
+| Planet pins hit the bulkhead | CAD overlap check | Pins shortened |
+| Grip 14 % over target | 68.6 N for a 60 N command | Damping now computed from each design's inertia; also improved P16 |
+| Screw contact pressure 4.22 GPa at 80 N | Stress check | Roller flank radius 3 mm |

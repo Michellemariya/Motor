@@ -1,7 +1,8 @@
 """V2: same loaded, saturated slotted motor solved by GetDP 3.2 (independent FE code). Compares phase flux & torque."""
 import json,subprocess,os,tempfile,numpy as np
 from emfem import *; from emfem import _table
-m=Motor(); m.offset(); NI=m.NI_for_J(30e6); I=m.currents(NI,0); m.solve(0,I); T1=m.torque(); f1=m.flux(); Az1=m.Az.copy()
+from design import DES,TAG
+m=Motor(**DES,nt=480) if TAG else Motor(); m.offset(); NI=m.NI_for_J(30e6); I=m.currents(NI,0); m.solve(0,I); T1=m.torque(); f1=m.flux(); Az1=m.Az.copy()
 d=tempfile.mkdtemp(); n=len(m.A); reg=np.full(n,1); reg[m.iron_s]=2; reg[m.er==1]=3
 mg=m.er==2; pp=m.nt/(2*m.p); reg[mg]=100+np.floor((m.jt[mg]+.5)/pp).astype(int)
 sl_=m.slot; reg[sl_]=200+2*m.tooth[sl_]+(m.side[sl_]>0)
@@ -47,4 +48,4 @@ v=[l.split() for l in open(d+'/az.txt') if len(l.split())>=2 and l[0]!='$']; A=n
 for l in v: A[int(l[0])-1]=float(l[-1])
 m.Az=A; At=A[m.tri]; m.Bx=(At*m.c).sum(1)/(2*m.A); m.By=-(At*m.b).sum(1)/(2*m.A); T2=m.torque(); f2=m.flux()
 o=dict(torque_own_mNm=T1*1e3,torque_getdp_mNm=T2*1e3,torque_err_pct=100*(T1/T2-1),flux_err_pct=float(100*np.abs(f1-f2).max()/np.abs(f2).max()),Az_rel_L2=float(np.linalg.norm(A-Az1)/np.linalg.norm(A)))
-print(json.dumps(o,indent=1)); json.dump(o,open('results/v2_getdp.json','w'),indent=1)
+print(json.dumps(o,indent=1)); json.dump(o,open(f'results/{TAG+"_" if TAG else ""}v2_getdp.json','w'),indent=1)
