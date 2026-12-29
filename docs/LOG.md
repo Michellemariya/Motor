@@ -35,3 +35,11 @@
 | Grip 14 % over target | 68.6 N for a 60 N command | Damping now computed from each design's inertia; also improved P16 |
 | Screw contact pressure 4.22 GPa at 80 N | Stress check | Roller flank radius 3 mm |
 | **Screw could not be made** (1 start with 7 ring-grooved rollers) | True 3D groove check while preparing drawings: 0.18 mm overlap | 3 starts, 3 rollers. Stepped rollers tried first and rejected: necks too weak |
+
+## L16 low-cost version
+| What went wrong | How it showed | Fix |
+|---|---|---|
+| First cheap idea took 6 s to close | User challenge; motor had only 1 W | Drone motor with about three times the torque per watt of stock gearmotors |
+| Grip 41 N for a 30 N command | Finger simulation: rotor inertia jams the screw | Slower approach and damping, now 34 N |
+| 16:1 gearbox needed 9 A and overheated in the worst case | Heat and current checks | 22:1 gearbox |
+| Cost limit of $60 missed | Price table | Open: controller is the largest item |

@@ -41,3 +41,9 @@ def test_screw_geometry():
     d=json.load(open('results/screw_final.json')); g=d['geometry']; assert g['starts']%g['n']==0 and abs(g['lead']/.702-1)<.005
     assert min(S.screw_gap(g,i) for i in range(3))>0 and S.nut_gap(g)>0 and d['stress_80N']['screw']['p0_GPa']<4.2
     bad=S.geo(7,.75,.13,3.,starts=1); assert min(S.screw_gap(bad,i) for i in range(7))<-.05      # the old layout must fail
+def test_low_cost():
+    L=lambda f:json.load(open(f'results/lc_{f}.json')); c,g,h,m,t,k=map(L,('close','grip','hold','mc','heat','cad'))
+    assert c['close95_s']<=.6 and c['max_rpm']<=20001 and L('speedworst')['close95_s']<=.6
+    assert all(abs(g[x]['hand_N']/g[x]['tip_N']-1)<.05 for x in g) and h['30']['P_W']<1 and abs(h['30']['tip_N']/h['30']['before_hold_N']-1)<.02
+    assert m['8A driver']['P30']>=.95 and m['6A driver']['P30']<.95        # the small controller misses the force limit: keep saying so
+    assert t['nominal']['T50']<100 and k['overlaps']==[] and k['length']<=70 and k['palm']['thickness']<=35 and k['palm']['min_gap_mm']>0
