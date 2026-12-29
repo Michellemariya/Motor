@@ -21,7 +21,7 @@ Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, 
 ![market](results/fig/market.png)
 ![exploded view](results/fig/g16_exploded.png)
 
-> **Low-cost version: [L16](docs/LOW_COST.md).** Stock parts, about $65 to $85 per actuator, about 48 N median peak, closes in 0.57 s (simulated). G16 above needs custom precision parts and is on hold.
+> **Low-cost version: [L16](docs/LOW_COST.md).** Mostly stock parts, closes in 0.57 s (simulated). About $65 per actuator gives 37 N median peak; about $85 gives 48 N. G16 above needs custom precision parts and is on hold.
 
 ## What to know before building
 - **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.
