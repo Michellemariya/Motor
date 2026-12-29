@@ -20,7 +20,7 @@ Drone motor (1404 size, 2900 KV) + stock 22:1 metal gearbox + stock 5 mm screw w
 | L4 | Hold 30 N | 1 W | 0.05 W with the most slippery screw | Pass |
 | L5 | Gearbox at 30 N | under 353 mNm peak, 20,000 rpm | 201 mNm, 20,000 rpm | **Open.** The limit is from a different gearbox. The 22:1 gearmotor I priced is listed at 11 mNm rated and 59 mNm stall |
 | L6 | Heat, 30 N grip every 3 s | 100 C | 76 C nominal; 108 C for the worst 5 % of builds | Pass nominal. Worst builds need 3.5 s between grips |
-| L7 | Parts per actuator | $60 | about $65 to $85 | **Fail** |
+| L7 | Parts per actuator | $60 | about $99 plus custom parts | **Fail** |
 | L8 | Cross-check | 5 % | 2.5 % | Pass |
 
 ![force](../results/fig/lc_force.png)
@@ -35,15 +35,7 @@ Closing in 0.6 s **and** pressing 30 N needs real power. The stock gearmotors te
 **Motor data check:** three brands publish matching constants for this size (5.7 to 5.9). For the 2900 KV motor, its published thrust needs at least 69 % of its claimed torque. The simulated builds assume 65 to 100 %. A published 3800 KV test at 20 A hints at larger losses at high current, so torque should be measured first.
 
 ## Cost per actuator
-| Part | Price | Source |
-|---|---|---|
-| Drone motor, 1404 | $14 | [listing for a sister model](https://www.getfpv.com/iflight-xing2-1404-3000kv-3800kv-4600kv-toothpick-motor.html) |
-| 16 mm gearmotor, 22:1, used for its gearbox | $15 | [RobotShop 16PG-050SH-22](https://www.robotshop.com/products/e-s-motor-16mm-planetary-motor-12v-533-rpm) |
-| Screw, 5 mm x 2 mm | $5 | [StepperOnline](https://www.omc-stepperonline.com/tr5x2-150.html) |
-| Encoder | $3 to $8 | eBay, Walmart listings |
-| Nut, bearing, coupler, tube | about $8 | my estimate, no quotes |
-| Controller | about $20 (half of a two-motor 6 A board) or about $40 (40 A board) | [MKS ESP32 FOC](https://robosap.in/product/mks-esp32-foc-v2-0-dual-current-loop-board-for-simplefoc/), [ST B-G431B-ESC1](https://octopart.com/part/stmicroelectronics/B-G431B-ESC1) |
-| **Total** | **about $65 to $85** | about $390 to $510 for six |
+**Corrected:** about **$99 of bought parts** at listing prices, plus custom parts that have no price yet. See the [parts list](PARTS.md). The earlier $65 to $85 was too low: it used the price of a different motor version, and too little for the screw and nut.
 
 An 8 A DRV8316 board would suit best, but no price was found. For comparison, an [Actuonix PQ12](https://www.sparkfun.com/products/18591) costs $150 and would give about 6 N at the tip of this finger.
 

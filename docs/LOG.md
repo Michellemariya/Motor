@@ -45,3 +45,4 @@
 | Cost limit of $60 missed | Price table | Open: controller is the largest item |
 | Gearbox strength marked as a pass | Listing for the actual 22:1 part: 59 mNm stall, 201 mNm needed | L5 reopened, strength test added |
 | Motor shaft drawn at the wrong end | Checking how to join real parts | L1 reopened, joining test added |
+| Cost per actuator quoted at $65 to $85 | Rechecking every link for a parts list | Now $99 of bought parts, custom parts unpriced |

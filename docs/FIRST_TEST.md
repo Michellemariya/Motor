@@ -7,7 +7,7 @@ Goal: spend about $30 on parts to learn whether L16 can work, before buying six 
 **First order, about $30 plus shipping**
 | Part | Price | Note |
 |---|---|---|
-| 1404 drone motor, 2900 or 3000 KV, 1.5 mm shaft | about $14 | [XING2 1404](https://www.getfpv.com/iflight-xing2-1404-3000kv-3800kv-4600kv-toothpick-motor.html) or [F1404](https://www.t-hobby.com/products/f1404-micro-fpv-brushless-motor). Check the KV before paying |
+| 1404 drone motor, 2900 or 3000 KV, 1.5 mm shaft | $15 to $18 | [F1404](https://www.t-hobby.com/products/f1404-micro-fpv-brushless-motor) or [XING2 1404](https://www.robotshop.com/products/iflight-xing2-1404-fpv-motor-unibell-3000kv). Check the KV before paying |
 | 16 mm gearmotor, 22:1, 16PG-050SH-22 | $15 | [RobotShop](https://www.robotshop.com/products/e-s-motor-16mm-planetary-motor-12v-533-rpm). We want its gearbox |
 
 **Second order, only if tests 1 to 5 pass:** Tr5x2 screw with brass nut. One 100 mm [listing](https://www.amazon.com/Screw-Metal-Printer-100mm-1000mm-Picth/dp/B0DBDDB9HV) was $21.83, and a [2-pack](https://www.amazon.com/YEJMKJ-100mm-Tr5x2-Screw-Starts/dp/B0GZVTVDVY) had no price shown. It must say **2 mm lead**.
