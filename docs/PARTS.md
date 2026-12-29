@@ -42,3 +42,26 @@ Six units: about 34,300 INR (5,700 each). Custom parts are still not priced; 3D 
 | 15 mm | 99 % | 44 N | 0.67 s | 72.0 mm |
 
 The 14 mm version narrowly misses two limits set beforehand: 0.6 s and 70 mm. All rows assume the gearbox survives. If it stops at its listed 59 mNm, the tip force is about 10 N. The drawings still show the 12.5 mm version.
+
+# Cheapest version, target 5,000 INR per actuator
+Same parts as the budget version with two changes: a cheaper two-motor controller, and a 15 mm crank. Listing prices, not quotes. **Shipping, duty and custom parts are not included.**
+
+| Part | INR each, in a set of six |
+|---|---|
+| GEPRC SpeedX2 1404 motor, 3000 KV | 1,502 |
+| 22:1 gearmotor | 1,441 |
+| Controller, [MKS Dual FOC V3.2](https://www.aliexpress.com/item/1005005087209226.html), half of a board seen at $21 to $26 | 1,100 |
+| Sensor, nut, bearing | 644 |
+| Screw, two 150 mm lengths for six units | 153 |
+| **Total** | **about 4,840** (29,000 for six; about 6,250 for a single unit) |
+
+Listings disagree on this controller: some say 12 A, others 5 A. Simulated (`sim/lc_cheap.py`), assuming the gearbox survives:
+
+| Controller | Crank | 30 N reached in | Typical peak | Close |
+|---|---|---|---|---|
+| MKS Dual, if only 5 A | 15 mm | 85 % of builds (misses the 95 % limit) | 37 N | 0.67 s |
+| Same board, if it gives 6 A | 15 mm | 99 % | 44 N | 0.67 s |
+| SimpleFOC Mini, 2.5 A, about 700 INR | 15 mm | none | 18 N | 0.69 s |
+| SimpleFOC Mini, screw with 1 mm lead | 14 mm | 9 % | 23 N | 1.25 s |
+
+Body length 72.0 mm, 2 mm over the limit. The SimpleFOC Mini saves only about 400 INR and halves the force, so it was rejected.

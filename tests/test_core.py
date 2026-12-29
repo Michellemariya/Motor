@@ -53,3 +53,5 @@ def test_first_test_analysis():
     for mu in(.1,.2): assert abs(T.mu_from(T.lift_T(mu,50.),50.)-mu)<.003
 def test_budget():
     b=json.load(open('results/lc_budget_R14.json')); assert b['strong_gearbox']['P30']>=.95 and b['close_s']<.64 and b['gearbox_59mNm']['p50']<11
+def test_cheapest():
+    L=lambda n:json.load(open(f'results/lc_cheap_{n}.json')); assert .84<L('15_2_22_5')['P30']<.95 and L('15_2_22_5')['close_s']<.7 and L('15_2_22_2.5')['p50']<20

@@ -47,3 +47,4 @@
 | Motor shaft drawn at the wrong end | Checking how to join real parts | L1 reopened, joining test added |
 | Cost per actuator quoted at $65 to $85 | Rechecking every link for a parts list | Now $99 of bought parts, custom parts unpriced |
 | 6 A controller failed the force limit | Budget request | 14 mm crank: 96 % of builds reach 30 N, but 0.63 s and 70.7 mm miss two limits slightly |
+| Cheapest controller (2.5 A) gives 18 N, or 23 N at 1.25 s | 5,000 INR request | Rejected. Kept a two-motor board, whose true current rating must be measured |
