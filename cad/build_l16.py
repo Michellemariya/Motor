@@ -2,11 +2,12 @@
 import cadquery as cq,numpy as np,json,os,itertools
 os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs('out',exist_ok=True)
 C=lambda r1,r0,z,l:(cq.Workplane('XY',origin=(0,0,z)).circle(r1).circle(r0) if r0>0 else cq.Workplane('XY',origin=(0,0,z)).circle(r1)).extrude(l)
-ST=16.9; b=2.; tr=ST+7.; zt=b+tr; zg=zt+5; GL=20.; zm=zg+GL+3; ML=12.5; zq=zm+ML; LT=round(zq+3.5,2); P={}
+ST=16.9; b=2.; CO=9.; BR=3.5; GL=16.     # stroke, front bush, coupler length, thrust bearing, gearbox (listed 16 long, 3 mm D shaft cut from 11 to 7.5)
+zf=b+.5+ST+5; zc=zf-5+1.5+.3; zt=zc+CO; zg=zt+BR; zm=zg+GL+3; ML=12.5; zq=zm+ML; LT=round(zq+3.5,2); P={}
 P['frame_tube']=(C(9.,8.05,0,zg),'Al',2.7); P['front_bush']=(C(8.05,3.55,0,b),'brass',8.4)
-P['screw']=(C(2.5,0,b+.5,tr+4.5),'steel',7.8); P['nut']=(C(7.8,2.5,zt-7,5.).union(C(3.5,2.5,zt-2,2.)),'hardened brass',8.4)
-P['push_tube']=(C(3.5,2.7,-6,zt-7+6),'steel',7.8); P['thrust_bearing']=(C(5.,2.5,zt+.5,4.),'steel',7.0); P['bearing_seat']=(C(8.05,5.,zt+.2,4.6),'Al',2.7)
-P['gearbox_22to1']=(C(8.,0,zg,GL),'hardened steel',6.0); P['adapter']=(C(8.9,1.2,zg+GL,3.),'Al',2.7); P['motor_shaft']=(C(.75,0,zg+GL,3.),'steel',7.8)
+P['screw']=(C(2.5,0,-4.5,zc+4.9+4.5),'steel',7.8); P['nut']=(C(7.8,2.5,zf-5,1.5).union(C(7.8,4.2,zf-3.5,3.5)).union(C(3.5,2.5,zf-12,7.)),'hardened brass',8.4)
+P['push_tube']=(C(3.5,2.7,-6,zf-12+6),'steel',7.8); P['coupler']=(C(4.,2.5,zc,5.).union(C(4.,1.5,zc+5,4.)),'steel',7.8); P['thrust_bearing']=(C(4.,1.5,zt,BR),'steel',7.0); P['bearing_seat']=(C(8.05,4.,zt,BR),'Al',2.7)
+P['gearbox_22to1']=(C(8.,0,zg,GL).union(C(1.5,0,zg-7.5,7.5)),'hardened steel',6.0); P['adapter']=(C(8.9,1.2,zg+GL,3.),'Al',2.7); P['motor_shaft']=(C(.75,0,zg+GL,3.),'steel',7.8)
 P['stator']=(C(6.9,2.5,zm+3,4.),'NO20',7.6); P['coils']=(C(6.7,3.5,zm+1.9,1.05).union(C(6.7,3.5,zm+7.05,1.05)),'Cu',5.); P['magnets']=(C(8.2,7.1,zm+2.6,5.2),'N45SH',7.5)
 P['bell']=(C(8.95,8.2,zm+1.8,ML-1.8).union(C(8.2,0,zq-1.5,1.5)),'Al',3.5); P['encoder_magnet']=(C(2.,0,zq,1.),'AlNiCo',7.3); P['encoder_board']=(C(8.,0,LT-1.6,1.6),'FR4',1.9)
 if __name__=='__main__':

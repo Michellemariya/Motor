@@ -43,3 +43,5 @@
 | Grip 41 N for a 30 N command | Finger simulation: rotor inertia jams the screw | Slower approach and damping, now 34 N |
 | 16:1 gearbox needed 9 A and overheated in the worst case | Heat and current checks | 22:1 gearbox |
 | Cost limit of $60 missed | Price table | Open: controller is the largest item |
+| Gearbox strength marked as a pass | Listing for the actual 22:1 part: 59 mNm stall, 201 mNm needed | L5 reopened, strength test added |
+| Motor shaft drawn at the wrong end | Checking how to join real parts | L1 reopened, joining test added |

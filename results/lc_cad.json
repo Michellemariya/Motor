@@ -1,12 +1,12 @@
 {
  "OD": 18.0,
- "length": 69.9,
- "mass_g": 61.7,
+ "length": 68.7,
+ "mass_g": 58.7,
  "overlaps": [],
  "palm": {
   "width": 76.5,
   "thickness": 33.6,
-  "length": 69.9,
+  "length": 68.7,
   "min_gap_mm": 0.5,
   "centres": [
    [

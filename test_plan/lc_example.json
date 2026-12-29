@@ -1,0 +1,48 @@
+{
+ "_note": "MADE-UP readings to show the format. Replace every number with your own.",
+ "arm_mm": 50,
+ "current_A": [
+  2,
+  4,
+  6
+ ],
+ "scale_g_cw": [
+  12.9,
+  23.7,
+  34.4
+ ],
+ "scale_g_ccw": [
+  12.5,
+  23.3,
+  34.0
+ ],
+ "drill_rpm": 1000,
+ "drill_Vac_rms": 0.244,
+ "screw": {
+  "arm_mm": 50,
+  "mass_kg": [
+   2,
+   5,
+   10
+  ],
+  "scale_g": [
+   27,
+   68,
+   137
+  ]
+ },
+ "heat": {
+  "room_C": 22,
+  "V_start": 0.62,
+  "I_start": 2.0,
+  "V_end": 0.699,
+  "I_end": 2.0
+ },
+ "gear": {
+  "arm_mm": 50,
+  "scale_g_passed": [
+   615,
+   615
+  ]
+ }
+}

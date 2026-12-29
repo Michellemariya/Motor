@@ -47,3 +47,7 @@ def test_low_cost():
     assert all(abs(g[x]['hand_N']/g[x]['tip_N']-1)<.05 for x in g) and h['30']['P_W']<1 and abs(h['30']['tip_N']/h['30']['before_hold_N']-1)<.02
     assert m['8A driver']['P30']>=.95 and m['6A driver']['P30']<.95        # the small controller misses the force limit: keep saying so
     assert t['nominal']['T50']<100 and k['overlaps']==[] and k['length']<=70 and k['palm']['thickness']<=35 and k['palm']['min_gap_mm']>0
+def test_first_test_analysis():
+    import sys; sys.path[:0]=['test_plan','sim']; import lc_test as T
+    r=T.fit(json.load(open('test_plan/lc_example.json'))); assert abs(r['torque_factor']-.8)<.02 and abs(r['screw_friction']-.15)<.01 and abs(r['kv_check']-2900)<20 and abs(r['winding_rise_C']-32.6)<2
+    for mu in(.1,.2): assert abs(T.mu_from(T.lift_T(mu,50.),50.)-mu)<.003
