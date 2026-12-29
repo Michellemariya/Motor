@@ -1,0 +1,18 @@
+# Decision and failure log (2026-12-29)
+
+## Failures found and fixed
+| What went wrong | How it showed | Fix |
+|---|---|---|
+| Coil phases unevenly assigned | Winding factor 0.948, theory 0.966 | Search the sector origin for a balanced layout |
+| Faulhaber check predicted 17, datasheet 9.97 | V4 failed | Assumed yoke needed 3.8 T. Added a flux limit, then matched the datasheet's block-commutation definition. Remaining gap kept as derating. |
+| Cogging reported as zero | Too good to be true | Sampling step aliased with the cogging period. Real value 1.6 mNm. |
+| Finger slipped off at 58 N | Force collapsed to 19 N | Pure force control on both joints is unstable. Changed to hybrid position/force. |
+| Tip force read 86 N for a 60 N command | Disagreed with torque balance (56.6 N) | Plate was touching the whole segment on a shorter lever arm. Contact now only at the pad centre. |
+| Tip force still 12 % off | Same check | DIP linkage in the model stretched 27 deg. Stiffened; now 1.1 %. |
+| Coils overlapped the stator and needed 90 % packing | CAD interference check | Reshaped to the real slot, 54 % packing |
+
+## Decisions
+- 12 slot / 10 pole over 9/8, 9/10, 12/14: all within about 6 % loss in round one; 12/10 has no net side-pull.
+- 0.4 mm lead: finer cuts heat further but raises rpm and makes the finger harder to push back.
+- Silicon steel over cobalt-iron: only 4.2 % gain.
+- Palm mounting: 40.6 mm does not fit between the joints of a 45 mm phalanx.

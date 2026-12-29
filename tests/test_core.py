@@ -1,0 +1,21 @@
+"""Fast regression checks (~30 s): python -m pytest -q   (run from the repo root)"""
+import sys,json,numpy as np; sys.path.insert(0,'sim')
+from emfem import *; import v1_analytic as v1, mech
+from design import DES,NT
+def test_field_vs_exact():
+    m=Motor(slotless=True,mag='radial',mur=1.0,alpha=.8,stator=v1.IDEAL,rotor=v1.IDEAL,p=2,Q=6,g=.3e-3,hs1=.3e-3,nt=480); m.Rsi_y=m.Rso-m.hy_s; m.solve(0)
+    e=np.where(m.lay==np.unique(m.lay[m.er==3])[1])[0]; r=np.hypot(m.xc,m.yc)[e].mean(); th=np.arctan2(m.yc,m.xc)[e]
+    B=m.Bx[e]*np.cos(th)+m.By[e]*np.sin(th); F=2*abs((B*np.exp(-2j*th)*m.A[e]).sum()/m.A[e].sum()); assert abs(F/abs(v1.analytic(m,r)[1])-1)<.01
+def test_winding_factor_12s10p(): assert abs(Motor(**DES,nt=240).kw-.9659)<1e-3
+def test_torque_two_ways():
+    m=Motor(**DES,nt=240); m.offset(); NI=m.NI_for_J(14e6); T=m.T_at(NI,range(0,8,2)).mean(); assert abs(T/(1.5*m.p*m.psi*NI)-1)<.03
+def test_getdp_agreement(): assert abs(json.load(open('results/v2_getdp.json'))['torque_err_pct'])<1
+def test_static_vs_virtual_work():
+    q=np.array(mech.POSES['pinch']); J,phi=mech.jac(*q); h=1e-6
+    def tip(q): a=np.cumsum([q[0],q[1],.5*q[1]]); return np.array([(mech.Lp*np.cos(a)).sum(),(mech.Lp*np.sin(a)).sum()])
+    N=np.array([(tip(q+h*e)-tip(q-h*e))/2/h for e in np.eye(2)]).T; assert np.allclose(J,N,atol=1e-7)
+def test_sim_force_balance():
+    for f in('force_30_motor','force_60_motor','force_60_latch','force_75_latch'):
+        r=json.load(open(f'results/dyn_{f}.json')); assert abs(r['mean_N']/r['static_check_N']-1)<.03; assert abs(r['mean_N']/r['target_N']-1)<.05
+def test_cad_clean():
+    c=json.load(open('results/cad.json')); assert c['interferences_mm3']==[] and c['screw_retracted_end_mm']<c['cavity_end_mm']
