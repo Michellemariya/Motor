@@ -1,4 +1,6 @@
 # Quote package: miniature roller screw
+> **On hold:** cost is a major limit. See [low-cost options](../docs/LOW_COST.md) before ordering.
+
 **Send:** [`RS_quote_package.zip`](RS_quote_package.zip) (drawings PDF and STEP files) with the message below.
 
 ## Message to send

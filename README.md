@@ -21,6 +21,8 @@ Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, 
 ![market](results/fig/market.png)
 ![exploded view](results/fig/g16_exploded.png)
 
+> **Cost:** G16 needs custom precision parts and is on hold. See [low-cost options](docs/LOW_COST.md).
+
 ## What to know before building
 - **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.
 - **It is hard to push back.** Impacts need a compliant pad or series spring.
