@@ -24,7 +24,7 @@ Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, 
 ## What to know before building
 - **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.
 - **It is hard to push back.** Impacts need a compliant pad or series spring.
-- **Largest unknown:** friction of the 3 mm roller screw. Nothing published at this size was found.
+- **Largest unknown:** friction of the 3 mm roller screw. Nothing published at this size was found. [Test plan](docs/SCREW_TEST.md).
 - Round 1's claim that P16 makes 60 N in 97 % of builds was withdrawn. See [Round 2](docs/ROUND2.md).
 
 ## Read next

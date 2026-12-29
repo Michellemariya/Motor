@@ -55,3 +55,6 @@ Hollow-rotor roller-screw actuators exist (US 12392398). A finger using a differ
 4. Full cartridge on a load cell, with a winding thermocouple.
 
 **Stop if** measured flux linkage is under 1.4 mWb or screw efficiency under 55 %: together those put 60 N out of reach.
+
+## Dimensioned drawing
+![P16 drawing](../results/fig/p16_drawing.png)

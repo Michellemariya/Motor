@@ -32,3 +32,7 @@ def test_g16():
     assert abs(L('v2_getdp')['torque_err_pct'])<2 and L('dyn_speed')['close_95pct_s']<=.22
     for f,t in(('dyn_force_60_latch',60),('dyn_force_75_latch',75)): assert abs(L(f)['mean_N']/t-1)<.05
     for k in('worst','cable','cable_worst'): assert abs(L('r2_c_'+k)['loss_pct'])<5 and L('r2_c_'+k)['after_1s_N']>=57
+def test_screw_plan():
+    import sys,csv; sys.path.insert(0,'test_plan'); import screw_test as S
+    p=json.load(open('test_plan/plan.json')); assert p['go_below_mu']<p['stop_above_mu'] and all(e['err95']<.003 for e in p['rig_error'].values())
+    r=S.fit(list(csv.DictReader(open('test_plan/example.csv'))))['EXAMPLE_made_up']; assert abs(r['run']['mu']-.024)<.002 and abs(r['run']['lead_mm']/.702-1)<.03 and abs(r['breakaway']['mu']-.0336)<.003
