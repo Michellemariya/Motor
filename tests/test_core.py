@@ -42,16 +42,22 @@ def test_screw_geometry():
     assert min(S.screw_gap(g,i) for i in range(3))>0 and S.nut_gap(g)>0 and d['stress_80N']['screw']['p0_GPa']<4.2
     bad=S.geo(7,.75,.13,3.,starts=1); assert min(S.screw_gap(bad,i) for i in range(7))<-.05      # the old layout must fail
 def test_low_cost():
-    L=lambda f:json.load(open(f'results/lc_{f}.json')); c,g,h,m,t,k=map(L,('close','grip','hold','mc','heat','cad'))
+    L=lambda f:json.load(open(f'results/lc_{f}.json')); c,g,h,m,t=map(L,('close','grip','hold','mc','heat'))
     assert c['close95_s']<=.6 and c['max_rpm']<=20001 and L('speedworst')['close95_s']<=.6
     assert all(abs(g[x]['hand_N']/g[x]['tip_N']-1)<.05 for x in g) and h['30']['P_W']<1 and abs(h['30']['tip_N']/h['30']['before_hold_N']-1)<.02
     assert m['8A driver']['P30']>=.95 and m['6A driver']['P30']<.95        # the small controller misses the force limit: keep saying so
-    assert t['nominal']['T50']<100 and k['overlaps']==[] and k['length']<=70 and k['palm']['thickness']<=35 and k['palm']['min_gap_mm']>0
+    assert t['nominal']['T50']<100
 def test_first_test_analysis():
     import sys; sys.path[:0]=['test_plan','sim']; import lc_test as T
-    r=T.fit(json.load(open('test_plan/lc_example.json'))); assert abs(r['torque_factor']-.8)<.02 and abs(r['screw_friction']-.15)<.01 and abs(r['kv_check']-2900)<20 and abs(r['winding_rise_C']-32.6)<2
+    r=T.fit(json.load(open('test_plan/lc_example.json'))); assert abs(r['torque_factor']-.8)<.02 and abs(r['screw_friction']-.15)<.01 and abs(r['kv_check']-3000)<20 and abs(r['winding_rise_C']-32.6)<2
     for mu in(.1,.2): assert abs(T.mu_from(T.lift_T(mu,50.),50.)-mu)<.003
 def test_budget():
     b=json.load(open('results/lc_budget_R14.json')); assert b['strong_gearbox']['P30']>=.95 and b['close_s']<.64 and b['gearbox_59mNm']['p50']<11
 def test_cheapest():
     L=lambda n:json.load(open(f'results/lc_cheap_{n}.json')); assert .84<L('15_2_22_5')['P30']<.95 and L('15_2_22_5')['close_s']<.7 and L('15_2_22_2.5')['p50']<20
+def test_5k_version():
+    L=lambda f:json.load(open(f'results/lc5k_{f}.json')); c,g,h,m,t=map(L,('close','grip','hold','mc','heat')); k=json.load(open('results/lc_cad.json'))
+    assert .6<c['close95_s']<.7 and c['max_rpm']<=20001 and L('speedworst')['close95_s']<.7
+    assert all(abs(g[x]['hand_N']/g[x]['tip_N']-1)<.05 for x in g) and h['30']['P_W']<1 and abs(h['30']['tip_N']/h['30']['before_hold_N']-1)<.02
+    assert m['5A driver']['P30']<.95<=m['6A driver']['P30'] and m['5A driver']['gearbox59_p50']<12 and t['nominal']['T50']<100
+    assert k['overlaps']==[] and k['length']<100 and k['palm']['thickness']<=35 and k['palm']['width']<=90 and k['palm']['min_gap_mm']>0

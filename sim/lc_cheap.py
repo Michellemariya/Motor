@@ -1,4 +1,5 @@
 """5,000 INR options. usage: lc_cheap.py R_mm lead_mm gear peak_phase_A"""
+import os; os.environ['L16VER']='v1'
 import sys,json,numpy as np,lc_sim as S; from lc_select import M,screw,TAU,C
 R,Ld,N,Ip=map(float,sys.argv[1:5]); S.R=R*1e-3; S.L=Ld*1e-3; S.N=N; ar=S.armR(S.q_pinch()); I=Ip*.866; e2=.75 if N>30 else .80
 x=S.dyn.scene(None).replace('<equality>',f'<equality><joint joint1="pip" joint2="mcp" polycoef="0 {C:.5f} 0 0 0" solref="0.0003 1" solimp="0.9995 0.9999 0.0001"/>')

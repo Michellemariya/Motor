@@ -5,7 +5,7 @@ W=2*np.pi/60; kg=.0980665
 # Kt [N.m/A] and R [ohm] phase-to-phase (DC equivalent); w0 no-load; Imax driver/motor; J rotor estimate
 def bl(kv,R,I,J,V=12.): return dict(Kt=60/2/np.pi/kv,R=R,V=V,Imax=I,J=J)
 def br(Ts,n0,V=12.,Is=None,J=6e-8): w=n0*W; Kt=V/w; return dict(Kt=Kt,R=Kt*V/Ts,V=V,Imax=99,J=J)
-M={'drone F1404 2900KV':bl(2900,.310,8,2.6e-7),'drone F1404 3800KV':bl(3800,.195,10,2.6e-7),'drone XING2 1404 3000KV':bl(3000,.309,8,2.6e-7),'drone 1204 6200KV':bl(6200,.202,8,1.2e-7),
+M={'drone F1404 2900KV':bl(2900,.310,8,2.6e-7),'drone F1404 3800KV':bl(3800,.195,10,2.6e-7),'drone GEPRC 1404 3000KV':bl(3000,.33,8,3e-7),'drone XING2 1404 3000KV':bl(3000,.309,8,2.6e-7),'drone 1204 6200KV':bl(6200,.202,8,1.2e-7),
    'coreless GMP16-1620':br(75e-3*kg,10000),'brushed 16GP-050':br(.8*kg/16/.85,16000),'N20 Pololu HP 12V':br(.39*kg/30/.75,33000)}
 S={'M3x0.5':(2.7,.5,30),'M4x0.7':(3.55,.7,30),'T5x1':(4.5,1,15),'T5x2':(4.5,2,15)}
 def screw(d,l,al,mu): t=l/np.pi/d; r=mu/np.cos(np.radians(al)); return t,r,t*(1-t*r)/(t+r)

@@ -21,7 +21,7 @@ Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, 
 ![market](results/fig/market.png)
 ![exploded view](results/fig/g16_exploded.png)
 
-> **Low-cost version: [L16](docs/LOW_COST.md).** Mostly stock parts, closes in 0.57 s (simulated). 48 N median peak with the 8 A setting. About $99 of bought parts per actuator plus custom parts, or about 4,800 INR each (set of six) for the cheapest version ([parts list](docs/PARTS.md)). G16 above needs custom precision parts and is on hold. Next step: the [first test](docs/FIRST_TEST.md).
+> **Low-cost version: [L16](docs/LOW_COST.md).** Mostly stock parts, about 4,840 INR each in a set of six before shipping and custom parts ([parts list](docs/PARTS.md)). Simulated: 35 N median peak with a 5 A controller, 42 N with 6 A, closes in 0.67 s. Gearbox strength is unproven. G16 above needs custom precision parts and is on hold. Next step: the [first test](docs/FIRST_TEST.md).
 
 ## What to know before building
 - **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.

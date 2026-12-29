@@ -22,7 +22,7 @@ Prices from search results on 2026-12-29 at 93.6 INR per dollar. **Not quotes, p
 
 | Part | INR | Link | Check |
 |---|---|---|---|
-| GEPRC SpeedX2 1404 motor, 3000 KV | 1,502 with GST | [ElectroPi](https://www.electropi.in/geprc-speedx2-1404-3000kv-motor) | winding resistance: near 0.31 ohm assumed, not confirmed |
+| GEPRC SpeedX2 1404 motor, 3000 KV | 1,502 with GST | [ElectroPi](https://www.electropi.in/geprc-speedx2-1404-3000kv-motor) | listed 0.33 ohm, 18.2 x 13.8 mm |
 | 22:1 gearmotor, 16PG-050SH-22 | 1,441 (import) | [RobotShop](https://www.robotshop.com/products/e-s-motor-16mm-planetary-motor-12v-533-rpm) | no Indian seller found |
 | T5 screw, 2 mm lead, 150 mm. Cuts into 4 | 458 (import) | [StepperOnline](https://www.omc-stepperonline.com/tr5x2-150.html) | |
 | Brass nut, T5, 2 mm lead | about 200 (EUR 1.90, import) | [Grobotronics](https://grobotronics.com/nut-for-lead-screw-t5-brass.html?sl=en) | fits the screw above |
@@ -59,9 +59,9 @@ Listings disagree on this controller: some say 12 A, others 5 A. Simulated (`sim
 
 | Controller | Crank | 30 N reached in | Typical peak | Close |
 |---|---|---|---|---|
-| MKS Dual, if only 5 A | 15 mm | 85 % of builds (misses the 95 % limit) | 37 N | 0.67 s |
-| Same board, if it gives 6 A | 15 mm | 99 % | 44 N | 0.67 s |
+| MKS Dual, if only 5 A | 15 mm | 81 % of builds (misses the 95 % limit) | 35 N | 0.67 s |
+| Same board, if it gives 6 A | 15 mm | 98 % | 42 N | 0.67 s |
 | SimpleFOC Mini, 2.5 A, about 700 INR | 15 mm | none | 18 N | 0.69 s |
 | SimpleFOC Mini, screw with 1 mm lead | 14 mm | 9 % | 23 N | 1.25 s |
 
-Body length 72.0 mm, 2 mm over the limit. The SimpleFOC Mini saves only about 400 INR and halves the force, so it was rejected.
+The first two rows use the GEPRC motor's listed 0.33 ohm; the last two were run with the earlier motor, about 3 % stronger. Body 18.2 x 73.4 mm, over the 18 x 70 mm limit. The SimpleFOC Mini saves only about 400 INR and halves the force, so it was rejected.

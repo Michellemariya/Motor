@@ -1,4 +1,5 @@
 """Budget L16: cheaper 6 A shared controller. Does a longer crank win back the force? usage: lc_budget.py R_mm"""
+import os; os.environ['L16VER']='v1'
 import sys,json,numpy as np,lc_sim as S; from lc_select import M,screw,TAU,C; R=float(sys.argv[1]); S.R=R*1e-3; ar=S.armR(S.q_pinch())
 x=S.dyn.scene(None).replace('<equality>',f'<equality><joint joint1="pip" joint2="mcp" polycoef="0 {C:.5f} 0 0 0" solref="0.0003 1" solimp="0.9995 0.9999 0.0001"/>')
 o=S.run(x,0.,S.closing,1.1); tc=o[np.argmax(o[:,1]>.95*85),0]; g=S.run(S.scene(.002),S.q_pinch(),S.griper(30,S.Lin()),.7); e=g[g[:,0]>.6].mean(0)
