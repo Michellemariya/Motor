@@ -48,7 +48,7 @@ Hollow-rotor roller-screw actuators exist (US 12392398). A finger using a differ
 3D magnetic end effects (assumed covered by the derating), roller slip and unequal load sharing beyond a factor of 2, latch micro-slip and switching time, the tendon or link that carries PIP force past the MCP joint, structural FEA, bearing life, fatigue.
 
 ## Suggested build order
-1. Stator + rotor on a plain shaft: measure back-EMF (expect 1.65 mWb peak phase flux linkage, 8.6 mV per rad/s) and resistance. This tests the largest claim cheaply.
+1. Stator + rotor on a plain shaft: measure back-EMF (expect 1.65 mWb peak phase flux linkage, 8.2 mV per rad/s) and resistance. This tests the largest claim cheaply.
 2. Screw alone: efficiency against load, 50-450 N.
 3. Latch alone: holding torque against gap, and release reliability.
 4. Full cartridge on a load cell, with a winding thermocouple.

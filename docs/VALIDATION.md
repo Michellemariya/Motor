@@ -5,7 +5,7 @@ Simulation checks only. No hardware has been tested.
 |---|---|---|---|
 | V1 | Air-gap field against the exact solution, fundamental / 3rd harmonic | 0.003 % / 0.23 % error | Pass |
 | V2 | Same loaded motor solved in GetDP 3.2 | torque 0.45 %, flux 0.61 % apart | Pass |
-| V3 | Mesh halved twice | torque moves 0.27 %, then 0.19 % | Pass |
+| V3 | Mesh halved twice | torque moves 0.28 %, then 0.19 % | Pass |
 | V4 | Predict Faulhaber 1660S024BHT motor constant | band 9.8-13.2, median 11.4, datasheet 9.97 mNm/sqrt(W) | Weak pass, reads high |
 | V5 | Optimiser from 3 random starts (12 slot / 10 pole) | 8.53, 8.57, 8.65 W | Pass |
 | V6 | Fingertip force: MuJoCo contact against torque balance | 61.8 N against 61.2 N | Pass |

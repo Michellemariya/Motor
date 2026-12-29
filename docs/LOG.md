@@ -12,7 +12,7 @@
 | Coils overlapped the stator and needed 90 % packing | CAD interference check | Reshaped to the real slot, 54 % packing |
 
 ## Decisions
-- 12 slot / 10 pole over 9/8, 9/10, 12/14: all within about 6 % loss in round one; 12/10 has no net side-pull.
+- 12 slot / 10 pole over 9/8, 9/10, 12/14: all within about 7 % loss in round one; 12/10 has no net side-pull.
 - 0.4 mm lead: finer cuts heat further but raises rpm and makes the finger harder to push back.
 - Silicon steel over cobalt-iron: only 4.2 % gain.
 - Palm mounting: 40.6 mm does not fit between the joints of a 45 mm phalanx.
