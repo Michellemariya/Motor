@@ -1,0 +1,25 @@
+{
+ "module_mm": 0.2,
+ "teeth": {
+  "sun": 33,
+  "planet": 18,
+  "ring": 69
+ },
+ "ratio": 3.090909090909091,
+ "assembly_ok": true,
+ "ring_outer_mm": 15.100000000000001,
+ "sun_root_mm": 6.1000000000000005,
+ "at_60N_tip": {
+  "nut_torque_mNm": 51.13195690803226,
+  "tooth_load_N": 2.5993006416574134,
+  "bending_MPa": 14.440559120318962,
+  "neck_axial_MPa": 30.79583451696837
+ },
+ "at_95N_tip": {
+  "nut_torque_mNm": 80.95893177105108,
+  "tooth_load_N": 4.115559349290903,
+  "bending_MPa": 22.86421860717168,
+  "neck_axial_MPa": 48.76007131853326
+ },
+ "sun_wall_mm": 0.4500000000000002
+}

@@ -1,32 +1,33 @@
-# P16: a palm-size actuator aimed at human fingertip force
+# Palm-size actuator aimed at human fingertip force
 
-**Status: simulated design, not yet built.** Every P16 number here comes from simulation. Market numbers are published figures.
+**Status: not yet built.** Numbers for this project come from simulation and calculation. Market numbers are published figures.
 
-![cutaway](results/fig/cutaway.png)
+![cutaway of P16](results/fig/cutaway.png)
 
-A 16 mm x 40.6 mm, 37.5 g linear cartridge. Two of them drive one finger from the palm. There is no gearbox: the motor's hollow rotor *is* the nut of a roller screw, and a magnetic latch holds the grip with the motor switched off.
+There are two versions, both 16 mm in diameter and about 41 mm long, two per finger, mounted in the palm. The motor drives a roller screw and a magnetic latch holds the grip with the motor off.
 
-| | P16 (simulated) | Best published in-hand comparison |
-|---|---|---|
-| Fingertip force, pinch, peak | **77 N** median (61-98 N, 5th-95th percentile) | 34 N, ILDA hand, bent pose (measured) |
-| Fingertip force, motor on continuously | 32 N median (24-44 N) | not published |
-| Holding power at 60 N after latching | **0 W** | not published |
-| Chance a random build reaches 60 N | 97 % of 40,000 samples | - |
-| Screw force, peak / continuous | 491 N / 212 N | 150 N max, Inspire LASF10 |
-| Full finger close | 0.18 s | - |
+| | P16, gearless | Geared version (**recommended next**) | Best published in-hand comparison |
+|---|---|---|---|
+| Evidence | Full simulation + CAD | Calculation only | Measured hardware |
+| Peak fingertip force, median | 72 N | 92 N | 34 N (ILDA hand) |
+| Peak force 9 in 10 builds reach | **57 N** | **74 N** | - |
+| Force with motor on continuously, median | 26 N | 33 N | not published |
+| Power to hold after latching | 0 W | 0 W | not published |
+| Push-back mass at fingertip | 1.1 kg | 2.3 kg | not published |
 
 Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, Unitree Dex5-1) are rated about 10 N.
+
+**Round 1 claimed P16 makes 60 N in 97 % of builds. That claim is withdrawn.** Tougher checks against real motors put it at 85 %, below the 90 % limit set in advance. See [Round 2](docs/ROUND2.md).
 
 ![market](results/fig/market.png)
 
 ## What to know before building
-- **It fits the palm, not a human-size finger segment.** The segment between joints is 45 mm; joints leave roughly 30 mm.
-- **It will feel stiff to push back.** Reflected mass is about 37 kg at the screw, about 1.1 kg at the fingertip. Impacts need a compliant pad or series spring.
-- **Straight-finger force is lower:** 52 N peak, 23 N continuous.
-- **Largest unknowns:** screw friction, 45 % slot fill at this size, cooling through the palm, latch gap flatness. The Monte-Carlo covers these ranges, but the ranges are engineering judgement.
+- **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.
+- **It will feel stiff to push back.** Impacts need a compliant pad or series spring.
+- **Largest unknown:** friction of the 3 mm roller screw. Nothing published at this size was found.
 
 ## Read next
-[Design and trade-offs](docs/DESIGN.md) | [Validation](docs/VALIDATION.md) | [Decision and failure log](docs/LOG.md) | [References](docs/REFERENCES.md) | [CAD (STEP)](cad/out/P16_assembly.step)
+[Design and trade-offs](docs/DESIGN.md) | [Round 2 results](docs/ROUND2.md) | [Validation](docs/VALIDATION.md) | [Decision and failure log](docs/LOG.md) | [References](docs/REFERENCES.md) | [CAD (STEP)](cad/out/P16_assembly.step)
 
 ## Reproduce
 ```bash
@@ -35,4 +36,4 @@ pip install -r requirements.txt && sudo apt install getdp libglu1-mesa
 ```bash
 export PYTHONPATH=sim && python -m pytest -q
 ```
-Each script in `sim/` writes its result to `results/`. Run `v1`-`v4`, `design.py torque|ripple|iron|cofe`, `mech.py`, `latch.py`, `dyn.py speed`, `dyn.py force 60 latch`, `limits.py`, `figs.py`, then `cad/build.py`.
+Each script in `sim/` writes its result to `results/`. Run `v1`-`v4`, `design.py torque|ripple|iron|cofe`, `mech.py`, `latch.py`, `dyn.py speed`, `dyn.py force 60 latch`, `limits.py`, `r2_*.py`, `fem3d.py`, `figs.py`, then `cad/build.py`.

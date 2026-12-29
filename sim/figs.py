@@ -2,15 +2,16 @@ import json,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyp
 from emfem import Motor; from design import DES
 INK,SEC,A,B='#191919','#666666','#257de0','#f47230'
 plt.rcParams.update({'font.size':10,'axes.edgecolor':'#cccccc','axes.labelcolor':SEC,'xtick.color':SEC,'ytick.color':SEC,'text.color':INK,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':170})
-m=json.load(open('results/limits.json'))
+r2=json.load(open('results/r2_final.json')); g=lambda k,q:r2[k][q]   # round-2 corrected values
 # 1 market
 R=[('Inspire RH56DFX finger',10,0),('Unitree Dex5-1',10,0),('Zhaowei DM17 (upper value)',12,0),('ILDA hand, stretched pose',28,0),('ILDA hand, bent pose',34,0),('Human index, max (typical 50-60)',55,0),
-   ('P16 motor on continuously (simulated)',m['MC_pinch_continuous_N']['p50'],1),('P16 peak, then latched (simulated)',m['MC_pinch_peak_N']['p50'],1)]
-f,ax=plt.subplots(figsize=(8,3.9)); y=np.arange(len(R))[::-1]; ax.barh(y,[r[1] for r in R],height=.55,color=[B if r[2] else A for r in R])
+   ('P16 gearless, continuous (simulated)',g('MC_P16','continuous_N')['p50'],1),('P16 gearless, peak (simulated)',g('MC_P16','peak_N')['p50'],1),
+   ('Geared version, continuous (calculated)',g('MC_geared_latch','continuous_N')['p50'],1),('Geared version, peak (calculated)',g('MC_geared_latch','peak_N')['p50'],1)]
+f,ax=plt.subplots(figsize=(8,4.6)); y=np.arange(len(R))[::-1]; ax.barh(y,[r[1] for r in R],height=.55,color=[B if r[2] else A for r in R])
 for yy,r in zip(y,R): ax.text(r[1]+1+(0 if not r[2] else 0),yy+(.0 if not r[2] else .42),f'{r[1]:.0f}',va='center')
-for yy,k in((1,'MC_pinch_continuous_N'),(0,'MC_pinch_peak_N')): q=m[k]; ax.plot([q['p5'],q['p95']],[yy,yy],color=INK,lw=1.2)
-ax.set_yticks(y,[r[0] for r in R]); ax.set_xlabel('Fingertip force (N). Black line = 5th to 95th percentile of simulated build variation'); ax.tick_params(length=0); ax.set_xlim(0,105)
-ax.legend([plt.Rectangle((0,0),1,1,color=A),plt.Rectangle((0,0),1,1,color=B)],['Published figure','This design, simulation only'],frameon=False,loc='upper right'); f.tight_layout(); f.savefig('results/fig/market.png'); plt.close()
+for yy,k,w in((3,'MC_P16','continuous_N'),(2,'MC_P16','peak_N'),(1,'MC_geared_latch','continuous_N'),(0,'MC_geared_latch','peak_N')): q=g(k,w); ax.plot([q['p5'],q['p95']],[yy,yy],color=INK,lw=1.2)
+ax.set_yticks(y,[r[0] for r in R]); ax.set_xlabel('Fingertip force (N). Black line = 5th to 95th percentile of simulated build variation'); ax.tick_params(length=0); ax.set_xlim(0,130)
+ax.legend([plt.Rectangle((0,0),1,1,color=A),plt.Rectangle((0,0),1,1,color=B)],['Published figure','This project, not yet built'],frameon=False,loc='upper right'); f.tight_layout(); f.savefig('results/fig/market.png'); plt.close()
 # 2 dynamics
 f,ax=plt.subplots(2,1,figsize=(8,4.8),sharex=True)
 for n,c,l in(('60_motor',A,'motor holds'),('60_latch',B,'latch holds, motor off')):

@@ -1,4 +1,5 @@
 # Design
+> **Round 1 document.** Force ratings, the gear verdict and the latch were revised in [ROUND2.md](ROUND2.md), which takes precedence.
 
 ## Requirement
 60 N normal to the fingertip pad in a pinch pose (MCP 45, PIP 50, DIP 25 deg), phalanges 45/26/18 mm. That needs 279 N at the MCP screw and 357 N at the PIP screw (`sim/mech.py`). Stroke 15.5 mm; close in about 0.2 s.

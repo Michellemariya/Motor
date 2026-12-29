@@ -16,3 +16,13 @@
 - 0.4 mm lead: finer cuts heat further but raises rpm and makes the finger harder to push back.
 - Silicon steel over cobalt-iron: only 4.2 % gain.
 - Palm mounting: 40.6 mm does not fit between the joints of a 45 mm phalanx.
+
+## Round 2
+| What went wrong | How it showed | Fix |
+|---|---|---|
+| Gears dismissed too quickly | Same-envelope comparison | Internal 3:1 stage is cooler than P16; now the recommended version |
+| Motor model outside +/-15 % on one real motor | TQ ILM25x04 under-predicted by 16-20 % | Uncertainty widened to 0.80-1.25x |
+| Latch v1 slipped | Worst-case friction and gap | Magnet ring enlarged; clamp at 0.05 mm gap 21 N to 38 N |
+| Force controller drifted off target with a stretchy cable | Tip force collapsed before latching | Slower integral, damping about the ramp speed. The test had also wrongly applied cable stretch to the MCP joint. |
+| Grip jumped 13 % at latch handover | Trace of motor current | Ramp-down started at 3x current (coding bug) |
+| Hydraulic option looked too good | 19 mm motor in no space | Metres/millimetres mix-up; 6 W became 23 W |

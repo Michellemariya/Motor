@@ -1,4 +1,5 @@
 # Validation
+> **Round 1 document.** Force ratings, the gear verdict and the latch were revised in [ROUND2.md](ROUND2.md), which takes precedence.
 Simulation checks only. No hardware has been tested.
 
 | # | Check | Result | Verdict |

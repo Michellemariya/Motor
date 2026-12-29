@@ -1,0 +1,151 @@
+[
+ {
+  "option": "P16 as designed (latched)",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 20,
+  "rpm": 17578,
+  "hold_W": 0.0,
+  "peak_W": 9.4,
+  "iron_W_at_speed": 4.2,
+  "tip_mass_kg": 1.11,
+  "note": ""
+ },
+ {
+  "option": "P16 without latch",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 24.8,
+  "rpm": 17578,
+  "hold_W": 7.4,
+  "peak_W": 7.4,
+  "iron_W_at_speed": 5.2,
+  "tip_mass_kg": 1.3,
+  "note": "latch space given to the motor"
+ },
+ {
+  "option": "Geared rotor-nut (planetary 1.7:1)",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 16.8,
+  "rpm": 30000,
+  "hold_W": 4.9,
+  "peak_W": 4.9,
+  "iron_W_at_speed": 7.8,
+  "tip_mass_kg": 2.83,
+  "note": "8 mm gear stage, 90 % efficient"
+ },
+ {
+  "option": "Geared rotor-nut (planetary 1.7:1) + latch",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 12.0,
+  "rpm": 30000,
+  "hold_W": 0.0,
+  "peak_W": 7.3,
+  "iron_W_at_speed": 5.6,
+  "tip_mass_kg": 2.26,
+  "note": "8 mm gear stage, 90 % efficient"
+ },
+ {
+  "option": "Geared 3:1 + 0.70 mm screw",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 16.8,
+  "rpm": 30000,
+  "hold_W": 3.6,
+  "peak_W": 3.6,
+  "iron_W_at_speed": 7.8,
+  "tip_mass_kg": 2.83,
+  "note": "normal planetary ratio, coarser and more efficient screw"
+ },
+ {
+  "option": "Geared 3:1 + 0.70 mm screw + latch",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 12.0,
+  "rpm": 30000,
+  "hold_W": 0.0,
+  "peak_W": 5.3,
+  "iron_W_at_speed": 5.6,
+  "tip_mass_kg": 2.26,
+  "note": "normal planetary ratio, coarser and more efficient screw"
+ },
+ {
+  "option": "Sliding leadscrew, friction 0.1",
+  "fits": true,
+  "force_ok": false,
+  "speed_ok": true,
+  "stack_mm": 24.8,
+  "rpm": 30000,
+  "hold_W": 0.0,
+  "peak_W": 35.7,
+  "iron_W_at_speed": 11.5,
+  "tip_mass_kg": 3.8,
+  "note": "self-locking, so no latch needed"
+ },
+ {
+  "option": "Sliding leadscrew, friction 0.15",
+  "fits": true,
+  "force_ok": false,
+  "speed_ok": true,
+  "stack_mm": 24.8,
+  "rpm": 30000,
+  "hold_W": 0.0,
+  "peak_W": 71.2,
+  "iron_W_at_speed": 11.5,
+  "tip_mass_kg": 3.8,
+  "note": "self-locking, so no latch needed"
+ },
+ {
+  "option": "Shape-memory wire",
+  "fits": false,
+  "force_ok": true,
+  "speed_ok": false,
+  "hold_W": 57.8,
+  "peak_W": 971,
+  "note": "needs 312 mm of wire (envelope 40.6), 194 J per close, cooling time constant about 1.0 s"
+ },
+ {
+  "option": "Piezo walking drive",
+  "fits": false,
+  "force_ok": false,
+  "speed_ok": false,
+  "hold_W": 0.0,
+  "note": "small unit PI N-331: 50 N, 12-15 mm/s (need 357 N, 117 mm/s). N-216 reaches 600 N but weighs 1150 g"
+ },
+ {
+  "option": "HASEL electrohydraulic",
+  "fits": false,
+  "force_ok": false,
+  "speed_ok": true,
+  "hold_W": 0.0,
+  "note": "published units block 18-65 N; about 6 or more in parallel would be needed, plus kV electronics"
+ },
+ {
+  "option": "Electro-hydraulic (pump in the envelope)",
+  "fits": true,
+  "force_ok": true,
+  "speed_ok": true,
+  "stack_mm": 6.6,
+  "rpm": 30000,
+  "hold_W": 0.0,
+  "peak_W": 22.5,
+  "iron_W_at_speed": 3.1,
+  "tip_mass_kg": 1.61,
+  "note": "2.7 MPa, 0.93 L/min; 50 % pump efficiency, 6 mm pump"
+ },
+ {
+  "option": "Strain-wave gear at the joint",
+  "fits": false,
+  "force_ok": false,
+  "speed_ok": true,
+  "note": "needs 3.2 N\u00b7m; CSF-5-50 (smallest frame) allows 0.9 repeated, 1.8 momentary"
+ }
+]

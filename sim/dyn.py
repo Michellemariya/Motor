@@ -13,7 +13,8 @@ XML='''<mujoco><compiler angle="radian"/><option timestep="5e-5" gravity="0 0 -9
 <equality><joint joint1="dip" joint2="pip" polycoef="0 .5 0 0 0" solref="0.0003 1" solimp="0.9995 0.9999 0.0001"/></equality></mujoco>'''
 class Act:
     """motor+screw+latch; screw position x tied to the joint by a stiff series element (load cell + linkage)"""
-    def __init__(s,j,P,k=1.0e6,mu=None,Rth=(2.1,24.),Cth=(3.2,28.),Vbus=24.,Ta=25.,latch=True,seed=0):
+    def __init__(s,j,P,k=1.0e6,mu=None,Rth=(2.1,24.),Cth=(3.2,28.),Vbus=24.,Ta=25.,latch=True,seed=0,Tlat=None,route=None):
+        s.Tlat,s.route,s.slip,s.tlat=Tlat,route,0.,None
         s.j,s.P,s.k,s.lat_en,s.Vb,s.Ta=j,P,k,latch,Vbus,Ta; s.mu=S['mu'] if mu is None else mu; s.r=S['lead']/(2*np.pi)
         s.Rth,s.Cth=Rth,Cth; s.w=0.; s.Tw=s.Th=Ta; s.iq=0.; s.E=0.; s.latched=False; s.int=0.; s.rng=np.random.default_rng(seed); s.x=0.; s.Pin=0.
     def xj(s,q): return ARM[s.j]*(np.sin(q-ARM0[s.j])+np.sin(ARM0[s.j]))
@@ -25,8 +26,10 @@ class Act:
         vmax=s.Vb/np.sqrt(3)*.95; emf=we*s.P['psi']; iref=np.clip(iref,(-vmax-emf)/Rh,(vmax-emf)/Rh)
         s.iq+=(iref-s.iq)*min(1,dt*2*np.pi*1500)                                          # current loop, 1.5 kHz bandwidth
         Tl=F*s.r; rho=s.mu/np.sin(S['beta']); t=S['lead']/np.pi/S['ds']; Tf=abs(Tl)*(rho/t)+.4e-3   # load friction + 0.4 mNm drag
-        if s.latched: s.w=0.
+        if s.latched and s.Tlat is None: s.w=0.
         else:
+            if s.latched:                                         # finite friction clamp: 2 ms coil/armature delay, then 1 ms rise
+                s.tlat=(0. if s.tlat is None else s.tlat+dt); Tf+=s.Tlat*np.clip((s.tlat-2e-3)/1e-3,0,1); s.slip+=abs(s.w)*dt
             Tn=T-Tl; dw=dt/s.P['J']
             wn=s.w+Tn*dw; s.w=np.sign(wn)*max(0,abs(wn)-Tf*dw)
         s.x+=s.w*s.r*dt; Pc=1.5*Rh*s.iq**2; s.Pin=Pc+T*s.w; s.E+=max(s.Pin,0)*dt
@@ -40,10 +43,11 @@ def scene(gap=None):
     return XML%f'<body pos="{c[0]} 0 {c[1]}"><geom name="bar" type="box" euler="0 {a[2]} 0" size=".0015 .010 .004"/></body>'
 class Finger:
     def __init__(s,xml,**k):
-        s.m=mujoco.MjModel.from_xml_string(xml); s.d=mujoco.MjData(s.m); P=params(); s.a=[Act('mcp',P,**k),Act('pip',P,**k)]; s.dt=s.m.opt.timestep; s.t=0.
+        s.m=mujoco.MjModel.from_xml_string(xml); s.d=mujoco.MjData(s.m); P=params(); s.a=[Act('mcp',P,**{**k,'k':1e6}),Act('pip',P,**k)]; s.dt=s.m.opt.timestep; s.t=0.
     def init(s,q): s.d.qpos[:]=[q[0],q[1],.5*q[1]]; mujoco.mj_forward(s.m,s.d); [a.init(v) for a,v in zip(s.a,q)]; s.F=np.zeros(2)
     def step(s,iref):
-        for k,a in enumerate(s.a): s.F[k]=a.step(s.d.qpos[k],s.d.qvel[k],iref[k],s.dt); s.d.qfrc_applied[k]=s.F[k]*arm(a.j,s.d.qpos[k])
+        for k,a in enumerate(s.a): s.F[k]=a.step(s.d.qpos[k],s.d.qvel[k],iref[k],s.dt); s.d.qfrc_applied[k]=s.F[k]*arm(a.j,s.d.qpos[k])*(1. if k==0 or not a.route else a.route[1])
+        if s.a[1].route: s.d.qfrc_applied[0]+=s.F[1]*s.a[1].route[0]                  # cable over an idler on the MCP axis
         mujoco.mj_step(s.m,s.d); s.t+=s.dt
     def tip(s):
         """net contact force on the pad: (normal, tangential) in the distal-link frame. (v1 summed magnitudes: overstated by ~40%)"""
@@ -67,22 +71,23 @@ def ff(F,f):                                   # desired screw forces for a tip 
     return screw_forces(F,f.d.qpos[0],f.d.qpos[1])[0]
 def exp_force(Fd,hold,mode,Ta=25.,noise=1.,**k):
     """approach, ramp to Fd [N], hold; mode 'motor' = servo hold, 'latch' = clamp after settling then i=0"""
-    f=Finger(scene(.002),Ta=Ta,**k); f.init(POSES['pinch']); log=[]; I=np.zeros(2); rng=np.random.default_rng(1); lt=None; xm=f.a[0].x; ip=0.; ir=np.zeros(2)
+    f=Finger(scene(.002),Ta=Ta,**k); f.init(POSES['pinch']); log=[]; I=np.zeros(2); rng=np.random.default_rng(1); lt=None; rp=None; iav=np.zeros(2); xm=f.a[0].x; ip=0.; ir=np.zeros(2)
     n=int(hold/f.dt); P=f.a[0].P; c=np.interp
     for i in range(n):
         if i%10==0:
-            r=ff(1.,f)*(2. if f.t<.06 else 2+(Fd-2)*min(1,(f.t-.06)/.12)); e=r-(f.F+rng.normal(0,noise,2)); dt=10*f.dt; I=np.clip(I+e*dt*60,-150,150)
-            et=eta(f.a[0].mu); Tm=np.maximum(r+.6*e+I,0)*f.a[0].r/eta(); w=np.array([a.w for a in f.a]); Tm=Tm-3.0e-5*w
+            r=ff(1.,f)/np.array([1,f.a[1].route[1] if f.a[1].route else 1])*(2. if f.t<.06 else 2+(Fd-2)*min(1,(f.t-.06)/.12)); e=r-(f.F+rng.normal(0,noise,2)); dt=10*f.dt; I=np.clip(I+e*dt*20,-150,150)
+            et=eta(f.a[0].mu); Tm=np.maximum(r+.6*e+I,0)*f.a[0].r/eta(); w=np.array([a.w for a in f.a]); wr=(r-rp)/dt/np.array([a.k*a.r for a in f.a]) if rp is not None else 0; rp=r; Tm=Tm-6.0e-5*(w-wr)   # v3: damping about the ramp speed; v2 oscillated with a compliant cable
             ir=np.sign(Tm)*c(np.abs(Tm),P['T'],P['I'])
             # v2: hybrid control. v1 force-controlled both joints; posture was unstable and the finger slipped off at ~58 N
             a=f.a[0]; km=2*np.pi*25; ip=ip+(xm-a.x)*dt*km*.3; T0=(a.P['J']*2*km*(km*(xm+ip-a.x)/a.r-a.w))+f.F[0]*a.r/(eta() if f.F[0]*(xm-a.x)>0 else 1)
             ir[0]=np.sign(T0)*c(abs(T0),P['T'],P['I'])
             if mode=='latch' and f.t>.40:
                 if lt is None: lt=f.t; [setattr(a,'latched',True) for a in f.a]; [setattr(a,'E',a.E+.1) for a in f.a]   # 0.1 J pulse each
-                ir=np.zeros(2)
+                ir=ihold*np.clip(1-(f.t-lt-4e-3)/2e-3,0,1) if f.a[0].Tlat else np.zeros(2)    # motors stay on until the clamp has closed
+            else: iav+=(ir-iav)*.02; ihold=iav.copy()      # 25 ms average, so load-cell noise is not frozen in
         f.step(ir)
         if i%100==0: log.append([f.t,f.tip()[0],*f.F,*[a.iq for a in f.a],*[a.Tw for a in f.a],sum(a.Pin for a in f.a),sum(a.E for a in f.a),f.tip()[1],f.tip_static()])
-    return np.array(log)
+    exp_force.last=f; return np.array(log)
 if __name__=='__main__':
     w=sys.argv[1]
     if w=='speed':

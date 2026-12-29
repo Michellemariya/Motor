@@ -2,7 +2,7 @@
 import cadquery as cq,numpy as np,json,os,itertools
 os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs('out',exist_ok=True)
 C=lambda r1,r0,z,l:(cq.Workplane('XY',origin=(0,0,z)).circle(r1).circle(r0) if r0>0 else cq.Workplane('XY',origin=(0,0,z)).circle(r1)).extrude(l)
-cap,ew,Ls,thr,cl,enc,lc=1.5,2.8,20.,5.2,.3,2.0,1.5; z1=cap+ew; z2=z1+Ls; z3=z2+ew; z4=z3+thr; arm_t,gap,tip,Lm,bk=1.,.15,.4,2.,.9
+cap,ew,Ls,thr,cl,enc,lc=1.5,2.8,20.,5.2,.3,2.0,1.5; z1=cap+ew; z2=z1+Ls; z3=z2+ew; z4=z3+thr; arm_t,gap,tip,Lm,bk=1.3,.15,.4,2.,1.3   # latch v2
 z5=z4+cl; zl=z5+arm_t+gap; z6=zl+tip+Lm+bk; LT=z6+enc+lc; stroke=16.
 def stator():
     s=C(7.7,7.15,z1,Ls)
@@ -43,8 +43,8 @@ for k in range(7):
 P['rollers_x7']=(rol,'bearing steel',7.8)
 P['front_radial_bearing']=(C(5.0,3.8,cap,2.3).cut(C(4.6,4.2,cap,2.3)),'steel',7.8); P['bearing_carrier']=(C(5.2,5.0,cap,2.3),'steel',7.8)
 P['thrust_pair']=(C(7.7,3.8,z3,thr).cut(C(6.3,5.1,z3+.7,1.2)).cut(C(6.3,5.1,z3+3.3,1.2)),'steel + 2x18 balls 1.2 mm',7.6)
-P['latch_disc']=(C(7.2,3.4,z5,arm_t),'steel + friction face',7.8); P['latch_hub']=(C(3.7,3.4,z4,cl),'steel flexure',7.8)
-P['latch_magnet']=(C(4.9,3.4,zl+tip,Lm),'AlNiCo 5',7.3); P['latch_pole_in']=(C(4.9,3.4,zl,tip),'steel',7.8); P['latch_yoke']=(C(7.2,6.2,zl,tip+Lm).union(C(7.2,3.4,zl+tip+Lm,bk)),'steel',7.8); P['latch_coil']=(C(6.1,5.0,zl+.35,tip+Lm-.45),'Cu',8.96*.5)
+P['latch_disc']=(C(7.2,2.3,z5,arm_t),'steel + friction face',7.8); P['latch_hub']=(C(3.7,3.4,z4,cl),'steel flexure',7.8)
+P['latch_magnet']=(C(4.9,2.3,zl+tip,Lm),'AlNiCo 5',7.3); P['latch_pole_in']=(C(4.9,2.3,zl,tip),'steel',7.8); P['latch_yoke']=(C(7.2,6.2,zl,tip+Lm).union(C(7.2,2.3,zl+tip+Lm,bk)),'steel',7.8); P['latch_coil']=(C(6.1,5.0,zl+.35,tip+Lm-.45),'Cu',8.96*.5)
 P['encoder_pcb']=(C(7.6,2.0,z6+.6,.8),'FR4+IC',2.2); P['load_cell_cap']=(C(7.7,2.0,z6+enc,lc),'17-4PH, strain gauged',7.8)
 if __name__=='__main__':
     col=dict(Al=(.75,.77,.8),NO20=(.35,.4,.5),Cu=(.85,.45,.2),N45SH=(.2,.2,.75),AlNiCo=(.6,.2,.5),FR4=(.1,.5,.2)); A=cq.Assembly(name='P16'); M={}

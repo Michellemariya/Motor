@@ -19,3 +19,9 @@ def test_sim_force_balance():
         r=json.load(open(f'results/dyn_{f}.json')); assert abs(r['mean_N']/r['static_check_N']-1)<.03; assert abs(r['mean_N']/r['target_N']-1)<.05
 def test_cad_clean():
     c=json.load(open('results/cad.json')); assert c['interferences_mm3']==[] and c['screw_retracted_end_mm']<c['cavity_end_mm']
+def test_round2_latch_and_cable():
+    for c in('nominal','worst','cable','cable_worst'):
+        r=json.load(open(f'results/r2_c_{c}.json')); assert abs(r['loss_pct'])<5 and r['after_1s_N']>=60
+    assert json.load(open('results/r2_c_worst_v1.json'))['loss_pct']>5      # the old latch must still fail
+def test_round2_3d_flux():
+    a,b=(json.load(open(f'results/r2_c1_{k}_240.json'))['psi_phi'] for k in('3dfinez','2d')); assert .873<a/b<=1

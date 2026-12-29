@@ -1,11 +1,11 @@
 {
  "OD_mm": 16,
- "length_mm": 40.55,
+ "length_mm": 41.25,
  "stroke_mm": 16.0,
- "volume_cm3": 8.15,
- "mass_g": 37.5,
+ "volume_cm3": 8.29,
+ "mass_g": 39.0,
  "masses": {
-  "housing": 1.62,
+  "housing": 1.648,
   "front_cap": 0.701,
   "stator": 8.476,
   "coils": 3.448,
@@ -18,16 +18,16 @@
   "front_radial_bearing": 0.397,
   "bearing_carrier": 0.115,
   "thrust_pair": 4.784,
-  "latch_disc": 0.987,
+  "latch_disc": 1.483,
   "latch_hub": 0.016,
-  "latch_magnet": 0.571,
-  "latch_pole_in": 0.122,
-  "latch_yoke": 1.676,
+  "latch_magnet": 0.859,
+  "latch_pole_in": 0.183,
+  "latch_yoke": 2.271,
   "latch_coil": 0.335,
   "encoder_pcb": 0.297,
   "load_cell_cap": 2.032
  },
  "interferences_mm3": [],
  "screw_retracted_end_mm": 31.0,
- "cavity_end_mm": 40.55
+ "cavity_end_mm": 41.24999999999999
 }

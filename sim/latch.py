@@ -2,7 +2,7 @@
 import subprocess,tempfile,json,sys,numpy as np,gmsh
 from concurrent.futures import ProcessPoolExecutor
 MU0=4e-7*np.pi
-G=dict(r1=3.4,r2=4.9,r3=6.2,r4=7.2,Lm=2.0,back=.9,arm=1.0,tip=.4)   # mm: magnet ring r1..r2, coil r2..r3, outer pole r3..r4
+G=dict(r1=2.3,r2=4.9,r3=6.2,r4=7.2,Lm=2.0,back=1.3,arm=1.3,tip=.4)   # mm. v2; v1 (r1=3.4, back .9, arm 1.0) slipped in the round-2 worst case
 def run(a):
     gap,Br,NI=a; g=G; d=tempfile.mkdtemp(); gmsh.initialize(interruptible=False); gmsh.option.setNumber('General.Terminal',0); O=gmsh.model.occ
     R=lambda r0,z0,r1,z1:O.addRectangle(r0,z0,0,r1-r0,z1-z0)
@@ -13,8 +13,8 @@ def run(a):
     gmsh.model.addPhysicalGroup(2,[x[1] for x in m[0] if x[1] not in used],9)
     bd=[c[1] for c in gmsh.model.getEntities(1) if (lambda b:b[3]<1e-6 or b[0]>15.99 or abs(b[1])>13.99 and abs(b[4]-b[1])<1e-6)(gmsh.model.getBoundingBox(*c))]
     gmsh.model.addPhysicalGroup(1,bd,10)
-    f=gmsh.model.mesh.field; b=f.add('Box'); [f.setNumber(b,k,v) for k,v in dict(VIn=.06,VOut=1.2,XMin=3.1,XMax=7.5,YMin=z0-1,YMax=1.4,Thickness=6).items()]
-    c=f.add('Box'); [f.setNumber(c,k,v) for k,v in dict(VIn=max(.012,gap/3),VOut=1.2,XMin=3.2,XMax=7.4,YMin=-.02,YMax=gap+.02,Thickness=2).items()]
+    f=gmsh.model.mesh.field; b=f.add('Box'); [f.setNumber(b,k,v) for k,v in dict(VIn=.06,VOut=1.2,XMin=2.0,XMax=7.5,YMin=z0-1,YMax=1.4,Thickness=6).items()]
+    c=f.add('Box'); [f.setNumber(c,k,v) for k,v in dict(VIn=max(.012,gap/3),VOut=1.2,XMin=2.1,XMax=7.4,YMin=-.02,YMax=gap+.02,Thickness=2).items()]
     n=f.add('Min'); f.setNumbers(n,'FieldsList',[b,c]); f.setAsBackgroundMesh(n); [gmsh.option.setNumber('Mesh.'+k,0) for k in('MeshSizeExtendFromBoundary','MeshSizeFromPoints')]
     gmsh.option.setNumber('Mesh.ScalingFactor',1e-3); gmsh.option.setNumber('Mesh.MshFileVersion',2.2); gmsh.model.mesh.generate(2); gmsh.write(d+'/a.msh'); gmsh.finalize()
     from emfem import _table
@@ -34,17 +34,18 @@ Galerkin{{[-hc[],{{d a}}];In Mag;Jacobian V;Integration I;}}Galerkin{{[-js[],{{a
 Resolution{{{{Name R;System{{{{Name A;NameOfFormulation F;}}}}Operation{{InitSolution[A];IterativeLoop[60,1e-7,0.7]{{GenerateJac[A];SolveJac[A];}}SaveSolution[A];}}}}}}
 PostProcessing{{{{Name P;NameOfFormulation F;Quantity{{{{Name W;Value{{Integral{{[2*Pi*SquNorm[{{d a}}]/(2*m0)];In Air;Jacobian V;Integration I;}}}}}}
 {{Name b;Value{{Term{{[{{d a}}];In Om;Jacobian V;}}}}}}{{Name bm;Value{{Integral{{[2*Pi*CompY[{{d a}}]];In Mag;Jacobian V;Integration I;}}}}}}}}}}}}
-PostOperation{{{{Name O;NameOfPostProcessing P;Operation{{Print[b,OnLine{{{{0.0032,{gap*.5e-3},0}}{{0.0076,{gap*.5e-3},0}}}}{{1200}},File "l.txt",Format Table];Print[bm[Mag],OnGlobal,File "m.txt",Format Table];}}}}}}
+PostOperation{{{{Name O;NameOfPostProcessing P;Operation{{Print[b,OnLine{{{{0.0021,{gap*.5e-3},0}}{{0.0076,{gap*.5e-3},0}}}}{{1200}},File "l.txt",Format Table];Print[bm[Mag],OnGlobal,File "m.txt",Format Table];}}}}}}
 ''')
     r=subprocess.run(['getdp','a.pro','-msh','a.msh','-solve','R','-pos','O','-v','1'],cwd=d,capture_output=True,text=True)
     try: L=np.loadtxt(d+'/l.txt')
     except Exception: raise RuntimeError(r.stdout[-1500:]+r.stderr[-1500:])
-    rr=np.linspace(3.2e-3,7.6e-3,len(L)); br,bz=L[:,-3],L[:,-2]
+    rr=np.linspace(2.1e-3,7.6e-3,len(L)); br,bz=L[:,-3],L[:,-2]
     F=np.trapezoid((bz**2-br**2)/(2*MU0)*2*np.pi*rr,rr)
+    R3=np.trapezoid((bz**2-br**2)/(2*MU0)*2*np.pi*rr**2,rr)/F if abs(F)>1e-6 else 0   # force-weighted friction radius
     Bm=float(open(d+'/m.txt').read().split()[-1])/(np.pi*(g['r2']**2-g['r1']**2)*g['Lm']*1e-9); Hm=(Bm-Br)/(4.5*MU0)
-    return dict(gap_mm=gap,Br=Br,NI=NI,F_N=round(float(F),2),Bmag=round(Bm,3),Hmag_kA_m=round(Hm/1e3,1))
+    return dict(gap_mm=gap,Br=Br,NI=NI,F_N=round(float(F),2),r_eff_mm=round(float(R3)*1e3,2),Bmag=round(Bm,3),Hmag_kA_m=round(Hm/1e3,1))
 if __name__=='__main__':
-    c=[(.02,1.2,0),(.05,1.2,0),(.15,1.2,0),(.15,1.2,300),(.02,.1,0),(.15,0.1,0),(.15,0.1,400)]
+    c=[(.02,1.2,0),(.05,1.2,0),(.15,1.2,0),(.15,1.2,300),(.02,.1,0),(.15,0.1,0),(.15,0.1,400),(.15,1.2,600)]
     with ProcessPoolExecutor(3) as ex: R=list(ex.map(run,c))
     for r in R: print(r)
-    json.dump(R,open('results/latch_fem.json','w'),indent=1)
+    json.dump(R,open('results/latch_fem_v2.json','w'),indent=1)
