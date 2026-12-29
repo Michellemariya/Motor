@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+pypardiso
+gmsh
+cadquery
+mujoco
+pytest
+# system: apt install getdp libglu1-mesa
