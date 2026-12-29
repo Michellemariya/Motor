@@ -19,13 +19,10 @@
  "P34": 1.0,
  "screw": {
   "rated_tip_N": 80.2,
-  "contacts": 63,
-  "p0_GPa_spherical_flank": 4.220846526049899,
-  "p0_GPa_flank_R3": 3.1606290142071396,
-  "ellipse_um": [
-   90.10884462962352,
-   35.90887283383171
-  ]
+  "contacts": 78,
+  "p0_GPa_screw": 3.5770457342400994,
+  "p0_GPa_nut": 2.738774464837718,
+  "design": "3 starts, 3 rollers"
  },
  "gear": {
   "sun_torque_mNm": 24.56361847143919,

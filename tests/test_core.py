@@ -28,7 +28,7 @@ def test_round2_3d_flux():
 def test_g16():
     g=json.load(open('results/g_final.json')); c=json.load(open('results/cad_g16.json')); L=lambda f:json.load(open(f'results/g16_{f}.json'))
     assert c['interferences_mm3']==[] and c['length_mm']<=41.5 and c['screw_retracted_end_mm']<c['cavity_end_mm']
-    assert g['P60_loss_W']<=6.5 and g['P60']>=.95 and g['peak_N']['p10']>57 and g['screw']['p0_GPa_flank_R3']<=4.2 and g['gear']['contact_MPa']<1200
+    assert g['P60_loss_W']<=6.5 and g['P60']>=.95 and g['peak_N']['p10']>57 and g['screw']['p0_GPa_screw']<=4.2 and g['gear']['contact_MPa']<1200
     assert abs(L('v2_getdp')['torque_err_pct'])<2 and L('dyn_speed')['close_95pct_s']<=.22
     for f,t in(('dyn_force_60_latch',60),('dyn_force_75_latch',75)): assert abs(L(f)['mean_N']/t-1)<.05
     for k in('worst','cable','cable_worst'): assert abs(L('r2_c_'+k)['loss_pct'])<5 and L('r2_c_'+k)['after_1s_N']>=57
@@ -36,3 +36,8 @@ def test_screw_plan():
     import sys,csv; sys.path.insert(0,'test_plan'); import screw_test as S
     p=json.load(open('test_plan/plan.json')); assert p['go_below_mu']<p['stop_above_mu'] and all(e['err95']<.003 for e in p['rig_error'].values())
     r=S.fit(list(csv.DictReader(open('test_plan/example.csv'))))['EXAMPLE_made_up']; assert abs(r['run']['mu']-.024)<.002 and abs(r['run']['lead_mm']/.702-1)<.03 and abs(r['breakaway']['mu']-.0336)<.003
+def test_screw_geometry():
+    import screw_geo as S
+    d=json.load(open('results/screw_final.json')); g=d['geometry']; assert g['starts']%g['n']==0 and abs(g['lead']/.702-1)<.005
+    assert min(S.screw_gap(g,i) for i in range(3))>0 and S.nut_gap(g)>0 and d['stress_80N']['screw']['p0_GPa']<4.2
+    bad=S.geo(7,.75,.13,3.,starts=1); assert min(S.screw_gap(bad,i) for i in range(7))<-.05      # the old layout must fail

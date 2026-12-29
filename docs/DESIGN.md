@@ -58,3 +58,6 @@ Hollow-rotor roller-screw actuators exist (US 12392398). A finger using a differ
 
 ## Dimensioned drawing
 ![P16 drawing](../results/fig/p16_drawing.png)
+
+## Known fault, not corrected
+P16's screw (1 start, 7 rollers) cannot be made as described: the ring grooves clash with the thread. It would need the 3-start, 3-roller change made for [G16](G16.md#screw-redesign). P16 is no longer the recommended design, so its stress figures have not been redone.

@@ -6,7 +6,6 @@ der=rng.uniform(.80,1.25,N);fill=rng.uniform(.36,.48,N);br=rng.normal(1,.02,N);m
 f=e(mu)*eg*cab*geo*2*np.pi/l*i/u; K=Km*der*br*np.sqrt(fill/.45)*.9959; pk=K*np.sqrt(P)*f; ct=K*np.sqrt((85/(2.1+Rth)-.2).clip(0))*np.sqrt(1.314/1.393)*f*.87
 pc=lambda x:{f'p{q}':round(float(np.percentile(x,q)),1) for q in(5,10,50,95)}
 o.update(peak_N=pc(pk),continuous_N=pc(ct),P60=float((pk>=60).mean()),P34=float((pk>=34).mean())); np.save('results/g16_mc_peak.npy',pk[:20000].astype('f4'))
-Fr=o['peak_N']['p10']; S2=dict(S); n=7*int(10.0/1.053); Nn=2*Fr*u/n/np.sin(np.pi/4); rf=S['dr']/2/np.sin(np.pi/4); rs=S['ds']/2/np.sin(np.pi/4)
-o['screw']=dict(rated_tip_N=Fr,contacts=n,p0_GPa_spherical_flank=hertz(Nn,1/rf+1/rs,1/rf)[0]/1e9,p0_GPa_flank_R3=hertz(Nn,1/rf+1/rs,1/3e-3)[0]/1e9,ellipse_um=[x*1e6 for x in hertz(Nn,1/rf+1/rs,1/3e-3)[1:]])
+Fr=o['peak_N']['p10']; import screw_geo as sg; gg=sg.geo(h=.07,Rf=1.5,thin=.02); st=sg.stress(gg,Fr*u); o['screw']=dict(rated_tip_N=Fr,contacts=st['contacts'],p0_GPa_screw=st['screw']['p0_GPa'],p0_GPa_nut=st['nut']['p0_GPa'],design='3 starts, 3 rollers')
 T=Fr*u*l/2/np.pi/e(.021)/i/.9; Ft=T/3.3e-3/3*1.4; al=np.radians(20); r1,r2=3.3e-3*np.sin(al),1.8e-3*np.sin(al); o['gear']=dict(sun_torque_mNm=T*1e3,bending_MPa=Ft/(3*.2*.30),contact_MPa=float(np.sqrt(Ft/np.cos(al)/3e-3*(1/r1+1/r2)*E1/np.pi)/1e6))
 J=D['J_rotor_kgm2']; o['tip_mass_kg']=J*(2*np.pi*i/l)**2*(8.5/49)**2; print(json.dumps(o,indent=1)); json.dump(o,open('results/g_final.json','w'),indent=1)

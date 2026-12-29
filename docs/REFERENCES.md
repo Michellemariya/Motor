@@ -25,3 +25,12 @@ Magnet remanence 1.20 T at 100 C; steel B-H curves (analytic fits); slot fill 45
 
 ## Software
 GetDP 3.2, Gmsh, MuJoCo, CadQuery, NumPy/SciPy, PyPardiso.
+
+## Screw suppliers and prior designs (search excerpts only, not contacted)
+| Use | Source |
+|---|---|
+| Nut with several groove profiles and planets with closed ring grooves | [US 9194470](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9194470) |
+| Ring-grooved rollers and nut on a helical screw | [US 4964314](https://patents.google.com/patent/US4964314) |
+| 3 mm and 4 mm ball screws, robot hand example, launch listed as 2027 | [NSK](https://www.nsk.com/content/dam/nsk/common/virtualexpo/robot/pdf/10_Extra_Small_Ball_Screws_EN.pdf) |
+| Custom roller screws | [KOFON](https://www.globalspec.com/FeaturedProducts/Detail/KOFONMotionGroup/Custom_Planetary_Roller_Screw_Manufacturing/369981/1), [KGG](https://www.madeinchina.com/mall/show-Kgg-Small-Inverted-Roller-Screws-for-Precision-Instrument-CHRI-Series-Lead-3mm-Shaft-18mm_1018796.html), [Ewellix](https://www.ewellix.com/en/node/29479) |
+| 3 to 6 mm ball screws | [Steinmeyer](https://www.steinmeyer.com/en/products/miniature-ball-screws/) |

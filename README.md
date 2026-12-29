@@ -4,7 +4,7 @@
 
 ![G16 cutaway](results/fig/g16_cutaway.png)
 
-**G16** is the recommended design: 16 mm x 41.5 mm, 37.8 g, two per finger, mounted in the palm. A motor drives a small internal gear, then a roller screw. A magnetic latch holds the grip with the motor off.
+**G16** is the recommended design: 16 mm x 41.5 mm, 37.2 g, two per finger, mounted in the palm. A motor drives a small internal gear, then a roller screw. A magnetic latch holds the grip with the motor off.
 
 | Simulated unless noted | G16, geared (**recommended**) | P16, gearless | Best published in-hand comparison |
 |---|---|---|---|
@@ -24,7 +24,8 @@ Human index finger maximum is about 50-60 N. Commercial hands (Inspire RH56DFX, 
 ## What to know before building
 - **It fits the palm, not a human-size finger segment.** Joints leave roughly 30 mm of a 45 mm segment.
 - **It is hard to push back.** Impacts need a compliant pad or series spring.
-- **Largest unknown:** friction of the 3 mm roller screw. Nothing published at this size was found. [Test plan](docs/SCREW_TEST.md).
+- **Largest unknown:** friction of the 3 mm roller screw. Nothing published at this size was found. [Test plan](docs/SCREW_TEST.md), [quote package](rfq/RFQ.md).
+- **P16 cannot be built as described:** its screw grooves clash. G16 had the same fault and is now [corrected](docs/G16.md#screw-redesign).
 - Round 1's claim that P16 makes 60 N in 97 % of builds was withdrawn. See [Round 2](docs/ROUND2.md).
 
 ## Read next

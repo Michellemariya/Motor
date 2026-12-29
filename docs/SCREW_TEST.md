@@ -22,21 +22,21 @@ With T the arm torque, F the weight and d = 3 mm: `friction = (T_up - T_down) / 
 ## Parts
 | Part | Requirement |
 |---|---|
-| Test screws, 3 identical sets (screw, nut, 7 rollers) | G16 geometry: 3 mm screw, 1.053 mm pitch, 7 rollers of 1.5 mm, 10.2 mm nut, roller flank radius 3 mm, hardened. Screw at least 90 mm long. **Custom made** |
+| Test screws, 3 identical sets (screw, nut, 3 rollers) | **Custom made** to the [drawings](../rfq/RS-00_drawings.pdf). Send the [quote request](../rfq/RFQ.md) |
 | Practice screw | Any stock miniature ball screw, about 4 mm x 1 mm lead. Stay below its load rating |
 | Load cell and amplifier | 500 g, must read both directions, 0.1 g steps |
 | Weights | 48 kg total, each weighed to 0.5 % |
 | Geared motor | 60 rpm at the nut, at least 0.3 N m |
 | Thrust bearing, belt, frame | Bearing rated 1,000 N or more; frame must not visibly bend at 48 kg |
 | Dial gauge or caliper | 0.02 mm, to check travel |
-| Grease | Same grease intended for G16; record the name |
+| Grease | Bearing grease without PTFE or MoS2, which could make the rollers slip; record the name |
 
 The custom screws are the main cost. Get at least two quotes; no prices are given here because none have been obtained.
 
 ## Steps
 1. **Check the load cell.** Hang 50, 100 and 200 g on it. Continue only if each reads within 1 %.
 2. **Practise with the ball screw.** Run steps 4 to 6 at up to 10 kg, within its rating, and analyse with its own size (`d=4 l=1`). Continue only if the measured lead is within 3 % of its datasheet.
-3. **Check travel of the test screw.** Turn the nut 20 turns at 5 kg. Expected travel is 14.04 mm. More than 3 % off means the rollers are slipping: record it.
+3. **Check travel of the test screw.** Turn the nut 20 turns at 5 kg. Expected travel is 14.03 mm. More than 3 % off means the rollers are slipping: record it.
 4. **Run in.** 200 full strokes at 10 kg, clean, re-grease.
 5. **Measure.** At 0, 5, 10, 20, 36 and 48 kg: average the reading while lifting, then while lowering, three times each. The 0.35 kg hanger stays on throughout; if yours differs, that is fine.
 6. **Measure starting friction.** At each weight, stop for 60 s and record the peak reading as it starts to lift.

@@ -30,9 +30,9 @@ def mags(k0):
 co,pts=coils(); S='bearing steel'; P={}
 P['housing']=(C(8.,7.7,0,LT),'Al',2.7); P['front_cap_loadcell']=(C(7.7,1.56,0,1.5),'17-4PH, strain gauged',7.8)
 P['screw']=(C(1.5,0,zn,10.2+stroke),S,7.8); P['rod']=(C(1.5,0,-6,zn+6),'stainless',7.8)
-nut=C(3.8,3.0,zn,10.2).union(C(5.9,1.75,zc,.6))
+nut=C(3.8,2.93,zn,10.2).union(C(5.9,1.75,zc,.6))
 for k in range(3): nut=nut.union(rot(C(.6,0,zc+.5,3.2).translate((rs+rpl,0,0)),120*k))
-P['nut_carrier']=(nut,S,7.8); P['rollers_x7']=(ring(C(.75,0,zn+.05,10.0).translate((2.25,0,0)),7,360/7),S,7.8)
+P['nut_carrier']=(nut,S,7.8); P['rollers_x3']=(ring(C(.68,0,zn+.5,9.2).translate((2.18,0,0)),3,120),S,7.8)
 P['thrust_pair']=(C(7.7,3.8,2.0,5.2).cut(C(6.3,5.1,2.7,1.2)).cut(C(6.3,5.1,5.3,1.2)),'steel + 2x18 balls 1.2 mm',7.6)
 P['nut_radial_bearing']=(C(5.2,3.8,8.6,2.2).cut(C(4.8,4.2,8.6,2.2)),'steel',7.8); P['nut_bearing_carrier']=(C(7.7,5.2,8.6,2.2),'Al',2.7)
 P['sun_gear']=(gear(33,m,zp,3.05,BORE),'hardened steel',7.8)
